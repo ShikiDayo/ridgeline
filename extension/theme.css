@@ -1,0 +1,307 @@
+/* APEX uses CSS Modules. Match the component + field, not the changing build hash.
+   Keep the game's geometry, hit boxes, chart palettes and resource colours intact. */
+:root[data-ridge] {
+  --rg-base: #0c0f13;
+  --rg-panel: #181d23;
+  --rg-raised: #222931;
+  --rg-field: #10151b;
+  --rg-edge: #38414a;
+  --rg-text: #e0e5e9;
+  --rg-muted: #a4b0ba;
+  --rg-ink: #11161b;
+  --rg-soft: color-mix(in srgb, var(--rg-accent) 15%, var(--rg-panel));
+  --rg-head: #303943;
+  --rg-title: #f3f6f7;
+  --rg-code: #bcc7d0;
+  --rg-secondary: var(--rg-link);
+  --rg-sans: 'Noto Sans', 'Segoe UI', sans-serif;
+  --rg-mono: 'DejaVu Sans Mono', Consolas, monospace;
+
+  &[data-ridge="ice"] { --rg-secondary: #ffd074; }
+  &[data-ridge-light] {
+    --rg-head: #dce1e4;
+    --rg-title: #13191f;
+    --rg-code: #44505b;
+  }
+
+  /* Workbench and navigation */
+  body, [class^="Frame__background___"], [class*="MainState__container___"],
+  [class^="Frame__foot___"], [class^="Head__container___"] {
+    background: var(--rg-base) !important;
+  }
+  /* A single edge marker, behind the dock rather than inside each buffer. */
+  [class^="Frame__foot___"] {
+    background-image: repeating-linear-gradient(-56deg, var(--rg-accent) 0 5px, transparent 5px 9px) !important;
+    background-position: center bottom !important;
+    background-size: 80px 3px !important;
+    background-repeat: no-repeat !important;
+  }
+  [class^="ServerNotifications__container___"] {
+    background: #101419 !important;
+    border-color: var(--rg-edge) !important;
+  }
+  [class*="ServerNotification__text___"] { color: var(--rg-text) !important; }
+  [class*="ServerNotification__time___"], [class*="ServerNotification__link___"] { color: var(--rg-muted) !important; }
+  [class*="ServerNotification__link___"] a { color: var(--rg-link) !important; }
+  [class^="Frame__sidebar___"] {
+    background: linear-gradient(180deg, #1d242b, #101419 70%) !important;
+    box-shadow: inset -1px 0 var(--rg-edge);
+  }
+  [class^="Frame__logo___"] {
+    background: var(--rg-accent) !important;
+    clip-path: polygon(0 90%, 46% 8%, 59% 31%, 27% 90%, 39% 90%, 65% 42%, 93% 90%, 72% 90%, 65% 77%, 58% 90%);
+  }
+  [class^="Frame__title___"] { color: #333e48 !important; text-shadow: none !important; }
+  [class^="Frame__toggle___"], [class*="HeadItem__container___"], [class*="Dock__item___"] {
+    background: #1d242b !important;
+    color: var(--rg-text) !important;
+    text-shadow: none !important;
+  }
+  [class^="Frame__toggleLabel___"], [class*="HeadItem__label___"], [class*="Dock__title___"],
+  [class*="ScreenControls__currentScreenName___"] { color: inherit !important; }
+  [class^="Frame__toggle___"] { font-weight: 600; }
+  [class^="Frame__toggle___"]:not([class*="toggleDisabled"]):hover,
+  [class*="HeadItem__container___"]:not([class*="disabled"]):hover,
+  [class*="Dock__item___"]:hover, [class*="MenuHeadItem__item___"]:hover,
+  [class*="ScreenControls__screen___"]:hover {
+    background: var(--rg-soft) !important;
+    color: var(--rg-accent) !important;
+  }
+  [class*="rp-TabBar__item___"] [class*="HeadItem__container___"]:has([class*="HeadItem__indicatorPrimaryActive___"]),
+  [class^="Frame__toggle___"]:has([class*="Frame__toggleIndicatorPrimaryActive___"]) {
+    background: var(--rg-accent) !important;
+    color: var(--rg-ink) !important;
+    font-weight: 700;
+  }
+  [class*="HeadItem__indicatorPrimary___"], [class*="Frame__toggleIndicatorPrimary___"],
+  [class*="RadioItem__indicator___"], [class*="Tabs__toggleIndicator___"] {
+    background: var(--rg-edge) !important;
+  }
+  [class*="HeadItem__indicatorPrimaryActive___"], [class*="Frame__toggleIndicatorPrimaryActive___"],
+  [class*="RadioItem__active___"], [class*="Tabs__toggleIndicatorActive___"],
+  [class*="Indicator__indicatorActive___"], [class*="Dock__indicatorOpened___"] {
+    background: var(--rg-accent) !important;
+    box-shadow: none !important;
+  }
+  [class*="Dock__create___"] { border-color: var(--rg-accent) !important; color: var(--rg-accent) !important; }
+
+  /* The company drawer (SDBR) lives outside the tiles and the left dock. */
+  [class*="MainState__sidebar___"] {
+    background: var(--rg-panel) !important;
+    color: var(--rg-text);
+    box-shadow: inset 1px 0 var(--rg-edge);
+    font-variant-numeric: tabular-nums;
+    & [class*="Sidebar__title___"] {
+      background: #191d20;
+      box-shadow: inset 4px 0 var(--rg-accent);
+      padding: 9px 10px 9px 13px;
+      align-items: center;
+    }
+    & [class*="Sidebar__companyName___"] {
+      font: 600 18px/1.25 var(--rg-sans);
+      color: #f7f8f6 !important;
+      overflow-wrap: anywhere;
+    }
+    & [class*="Sidebar__badges___"] { color: var(--rg-accent); }
+    & [class*="Sidebar__sectionHead___"] {
+      background: linear-gradient(90deg, var(--rg-accent) 4px, #30363a 4px);
+      color: #fff;
+      padding: 4px 6px 4px 10px;
+      font-weight: 600;
+    }
+    & [class*="Sidebar__sectionContent___"] { color: var(--rg-text); }
+    & [class*="Sidebar__sidebar-line___"] {
+      align-items: baseline;
+      padding: 3px 6px;
+      gap: 5px;
+      &:hover { background: var(--rg-soft); }
+    }
+    & [class*="Sidebar__cash___"] { width: auto; background-color: var(--rg-field); }
+    & [class*="Sidebar__currencyCode___"] { color: var(--rg-muted); font-family: var(--rg-mono); }
+    & [class*="Sidebar__ownCurrency___"] {
+      background: var(--rg-soft);
+      font-weight: 600;
+      & [class*="Sidebar__currencyCode___"] { background: var(--rg-accent); color: var(--rg-ink); }
+    }
+    & [class*="Sidebar__contractId___"] { color: var(--rg-link) !important; flex-shrink: 0; }
+    & [class*="Sidebar__contract___"] [class*="Link__link___"] { color: var(--rg-link) !important; overflow-wrap: anywhere; }
+    & [class*="RatingIcon__container___"] { background: var(--rg-ink); color: var(--rg-accent); }
+    & [class*="RatingIcon__p___"] { color: #85dfff; }
+    & [class*="RatingIcon__u___"] { color: #ff978a; }
+  }
+
+  /* Panels. Keep the accent behind the draggable area. */
+  [class*="Tile__tile___"], [class*="Window__window___"] {
+    background: var(--rg-backdrop), var(--rg-panel) !important;
+    background-blend-mode: screen, normal, normal, normal !important;
+    box-shadow: 0 0 0 1px #343d46, 0 3px 10px #0005 !important;
+  }
+  [class*="Window__window___"]:has([class*="Tile__tile___"]) { background: var(--rg-panel) !important; }
+  [class*="Tile__tile___"]:is(:focus-within, :hover), [class*="Window__window___"] {
+    box-shadow: 0 0 0 1px var(--rg-accent), 0 4px 14px #0007 !important;
+  }
+  [class*="Tile__tile___"][class*="Tile__warning___"] { box-shadow: 0 0 0 2px #ff796c !important; }
+  [class*="TileFrame__header___"], [class*="Window__header___"] {
+    background: linear-gradient(115deg, var(--rg-accent) 0 7px, transparent 7.5px) left top / 10px 100% no-repeat,
+                linear-gradient(90deg, var(--rg-accent) 3px, transparent 3px), var(--rg-head) !important;
+    color: var(--rg-title) !important;
+    border-color: var(--rg-edge) !important;
+    text-shadow: none !important;
+  }
+  [class*="TileFrame__title___"], [class*="Window__title___"] {
+    font-family: var(--rg-sans) !important;
+    color: var(--rg-title) !important;
+    font-weight: 700 !important;
+    letter-spacing: .025em;
+    text-transform: uppercase;
+  }
+  [class*="TileFrame__cmd___"] {
+    font: 500 9px var(--rg-mono) !important;
+    color: var(--rg-code) !important;
+  }
+  [class*="TileFrame__controls___"], [class*="Window__buttons___"] {
+    background: var(--rg-head) !important;
+    color: var(--rg-title) !important;
+  }
+  [class*="TileControls__control___"], [class*="TileControls__icon___"],
+  [class*="TileContextHelp__icon___"], [class*="Window__button___"] {
+    color: var(--rg-title) !important;
+    text-shadow: none !important;
+  }
+  [class*="TileControls__control___"]:enabled:hover, [class*="Window__button___"]:hover {
+    background: var(--rg-accent) !important;
+    color: var(--rg-ink) !important;
+  }
+  [class*="TileFrame__body___"], [class*="Window__body___"] {
+    color: var(--rg-text) !important;
+    font-variant-numeric: tabular-nums;
+    scrollbar-color: #697887 var(--rg-field);
+  }
+  [class*="ContextControls__container___"] {
+    background: var(--rg-field) !important;
+    border-color: var(--rg-edge) !important;
+  }
+  [class*="ContextControls__item___"] {
+    background: var(--rg-raised) !important;
+    color: var(--rg-muted) !important;
+  }
+  [class*="ContextControls__cmd___"], [class*="ContextControls__label___"] { color: inherit !important; }
+  [class*="ContextControls__item___"]:hover, [class*="ContextControls__activeContext___"] {
+    color: var(--rg-accent) !important;
+    background: var(--rg-soft) !important;
+  }
+  [class*="ScrollView__thumb-"] { background: #637280 !important; }
+  [class*="ScrollView__thumb-"]:hover { background: var(--rg-accent) !important; }
+
+  /* Lists, commands, production and stores */
+  [class*="SectionHeader__container___"], [class*="CollapsibleSection__header___"],
+  [class*="ui__header2___"], [class*="SiteProductionLines__headerName___"], [class*="Sidebar__sectionHead___"] {
+    color: #f0f3f6 !important;
+    background: linear-gradient(90deg, #35414b, #29313a) !important;
+    border-color: var(--rg-edge) !important;
+    box-shadow: inset 2px 0 var(--rg-accent);
+    font-weight: 700;
+  }
+  :is([class*="TileFrame__body___"], [class*="Window__body___"]) {
+    & table { font-variant-numeric: tabular-nums; }
+    & :is(td, th, tr, thead) { border-color: var(--rg-edge) !important; }
+    & thead th { background-color: var(--rg-raised); color: #c8d2dc; font-weight: 700; }
+    & tbody tr:nth-child(even):not([class]):not([style]) { background-color: #ffffff06; }
+    & tbody tr:hover { background-color: #a2c2df16; }
+  }
+  [class*="rp-FilterRow__container___"], [class*="SiteProductionLines__header___"],
+  [class*="SiteProductionLines__column___"], [class*="SiteProductionLines__slotDivider___"],
+  [class*="Tabs__header___"] {
+    background: var(--rg-raised) !important;
+    border-color: var(--rg-edge) !important;
+  }
+  [class*="OrderSlot__container___"] { background-color: var(--rg-panel) !important; }
+  [class*="OrderTile__production___"] { box-shadow: inset 0 0 0 1px var(--rg-accent) !important; }
+  [class*="OrderTile__queue___"] { box-shadow: inset 0 0 0 1px #62768a !important; }
+  [class*="SiteProductionLines__headerActions___"], [class*="ActionBar__container___"] { border-color: var(--rg-edge) !important; }
+  [class*="GridItemView__container___"]:hover, [class*="GridItemView__selected___"] {
+    border-color: var(--rg-accent) !important;
+    background-color: var(--rg-soft) !important;
+  }
+  [class*="InventorySortControls__"], [class*="Tabs__tabActive___"] { color: var(--rg-accent) !important; }
+  [class*="RadioItem__value___"]:not([class*="valueDisabled"]) { color: var(--rg-muted) !important; }
+  [class*="RadioItem__container___"]:has([class*="RadioItem__active___"]) [class*="RadioItem__value___"] {
+    color: var(--rg-accent) !important;
+  }
+  [class*="Link__link___"] { color: var(--rg-link) !important; }
+  [class*="Link__link___"]:hover { color: #fff !important; text-decoration: underline; }
+  [class*="colors__text-regular___"] { color: var(--rg-text) !important; }
+  [class*="colors__text-success___"], [class*="ColoredValue__positive___"] { color: #74dfac !important; }
+  [class*="colors__text-danger___"], [class*="ColoredValue__negative___"] { color: #ff887f !important; }
+  progress[class*="ProgressBar__progress___"] {
+    background: var(--rg-field) !important;
+    border-color: #64707b !important;
+    --rg-progress: var(--rg-accent);
+    &[class*="ProgressBar__secondary___"] { --rg-progress: var(--rg-secondary); }
+    &[class*="ProgressBar__warning___"] { --rg-progress: #ff825e; }
+    &::-moz-progress-bar { background: var(--rg-progress) !important; }
+    &::-webkit-progress-bar { background: var(--rg-field) !important; }
+    &::-webkit-progress-value { background: var(--rg-progress) !important; }
+  }
+
+  /* Forms and buttons. Only plain actions get the accent; danger and success stay distinct. */
+  [class*="FormComponent__containerPassive___"], [class*="FormComponent__containerActive___"] {
+    background: #1e252c !important;
+    color: var(--rg-text) !important;
+    & > label, & > [class*="FormComponent__label___"] {
+      background: #323d47 !important;
+      color: #e1e9ef !important;
+      box-shadow: inset 2px 0 #627686;
+    }
+    &:focus-within > label { color: var(--rg-accent) !important; box-shadow: inset 2px 0 var(--rg-accent); }
+  }
+  [class*="StaticInput__static___"] { background: #29323b !important; color: var(--rg-text) !important; }
+  [class*="App__container___"] :is(input:not([type]), input:is([type="text"], [type="number"], [type="search"]), textarea, select),
+  [class*="PanelSelector__input___"], [class*="DynamicInput__dynamic___"] {
+    background: var(--rg-field) !important;
+    border-color: #56636e !important;
+    caret-color: var(--rg-accent);
+    color: #f4f6f7 !important;
+    &::placeholder { color: var(--rg-muted) !important; opacity: 1; }
+    &:focus { outline: 1px solid var(--rg-accent) !important; outline-offset: -1px; }
+  }
+  [class*="Button__btn___"] {
+    border-radius: 0 !important;
+    text-shadow: none !important;
+    box-shadow: none !important;
+    font-weight: 700 !important;
+    &[class*="Button__primary___"] { background: var(--rg-accent) !important; color: var(--rg-ink) !important; }
+    &[class*="Button__dark___"], &[class*="Button__neutral___"] { background: #36414c !important; color: #e7edf1 !important; }
+    &[class*="Button__success___"] { background: #7adead !important; color: var(--rg-ink) !important; }
+    &[class*="Button__danger___"] { background: #b9323b !important; color: white !important; }
+    &:is(:disabled, [class*="Button__disabled"], [aria-disabled="true"]) {
+      background: #252c33 !important;
+      color: #808d99 !important;
+    }
+    &:not(:disabled, [class*="Button__disabled"], [aria-disabled="true"]) {
+      &:hover { filter: brightness(1.2); }
+      &:active { filter: brightness(.85); }
+    }
+    &:focus-visible { outline: 2px solid white !important; outline-offset: 1px; }
+  }
+
+  /* Menus and suggestions */
+  [class*="ScreenControls__screens___"], [class*="MenuHeadItem__menu___"],
+  [class*="ContextControls__contexts___"], [class*="Settings__container___"],
+  [class*="rp-MarketMenu__contextMenu___"], [class*="Tooltip__container___"],
+  [class*="Modal__modalContent___"], [class*="__suggestionsContainer___"] {
+    background: #181e25 !important;
+    border-color: var(--rg-edge) !important;
+    color: var(--rg-text) !important;
+    box-shadow: 0 0 0 1px #46525f, 0 8px 26px #0009 !important;
+  }
+  [class*="ScreenControls__screen___"], [class*="MenuHeadItem__item___"], [class*="__suggestion___"] {
+    color: var(--rg-text) !important;
+    background-color: var(--rg-raised) !important;
+  }
+  [class*="ScreenControls__name___"], [class*="ContextControls__name___"] { color: inherit !important; }
+  [class*="__suggestionHighlighted___"], [class*="__suggestion___"]:hover {
+    background: var(--rg-soft) !important;
+    color: var(--rg-accent) !important;
+  }
+}

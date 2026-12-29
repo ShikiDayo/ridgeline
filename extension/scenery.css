@@ -1,0 +1,115 @@
+/* One original ink plate per scene. Screen on graphite, multiply on paper.
+   The popup uses the same plates with extra contrast for small swatches. */
+[data-ridge-scene="ridge"] {
+  --rg-art: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 480 156'%3E\
+    %3Cg fill='%23798a96' opacity='.125'%3E\
+      %3Cpath d='M0 156L84 133L128 135L190 104L204 103L249 73L265 78L290 67L386 117L449 82L480 69V156Z'/%3E\
+      %3Cpath d='M115 156L180 141L252 130L331 95L360 98L390 77L439 91L480 84V156Z'/%3E\
+      %3Cpath d='M241 156L322 127L357 125L371 112H402L446 95L480 91V156Z'/%3E\
+      %3Cpath d='M373 116L382 25H384L391 115H385L383 52L378 115ZM368 58L371 54H395L398 58ZM374 41H392V44H374ZM398 115V77H400V115ZM349 121V106H363V121Z'/%3E\
+    %3C/g%3E\
+    %3Cg fill='none' stroke='%23798a96' opacity='.23'%3E\
+      %3Cpath d='M383 22L337 116M383 22L424 110M383 22V10M190 51H310M230 31V72M420 32H455M438 15V45M58 123H220'/%3E\
+      %3Ccircle cx='230' cy='51' r='12'/%3E%3Cpath stroke-dasharray='1 6' stroke-width='5' d='M70 116H155M423 49H476'/%3E\
+    %3C/g%3E%3C/svg%3E");
+}
+[data-ridge-scene="orbit"] {
+  --rg-art: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 480 156'%3E\
+    %3Cg fill='%237d879f' opacity='.13'%3E\
+      %3Ccircle cx='346' cy='99' r='61'/%3E%3Ccircle cx='204' cy='65' r='13'/%3E\
+      %3Cpath d='M176 154Q143 145 286 103L287 108Q65 180 323 102T405 80L403 75Q517 31 474 61Q426 88 281 132Q200 157 176 154'/%3E\
+    %3C/g%3E\
+    %3Cg fill='none' stroke='%23738299' opacity='.22'%3E\
+      %3Cellipse cx='346' cy='99' rx='174' ry='19' transform='rotate(-18 346 99)'/%3E\
+      %3Ccircle cx='346' cy='99' r='72' stroke-dasharray='2 6'/%3E%3Ccircle cx='346' cy='99' r='78' stroke-dasharray='140 8 18 2'/%3E\
+      %3Cpath d='M27 155Q125 47 302 64M384 48Q417 109 316 153M408 99H461M438 81V116M107 67H159M133 53V80M219 39H259M239 25V55M339 20H353M346 13V27'/%3E\
+      %3Cpath stroke-width='4' stroke-dasharray='1 5' d='M65 146H148M403 26H466'/%3E\
+    %3C/g%3E\
+    %3Cpath fill='%23738299' opacity='.15' d='M371 43A61 61 0 0 1 314 151Q401 132 371 43M127 98L133 92L139 98L133 104Z'/%3E%3C/svg%3E");
+}
+[data-ridge-scene="port"] {
+  --rg-art: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 480 156'%3E\
+    %3Cg fill='%23768c94' opacity='.12'%3E\
+      %3Ccircle cx='332' cy='91' r='52'/%3E\
+      %3Cpath d='M0 156L125 141H174V115L199 106V135H205V85H214V132H225V112H240V131H268V111H281V75H295V111H309V130H400V103H413V95H454V76H470V104H480V156Z'/%3E\
+    %3C/g%3E\
+    %3Cg fill='%236f808c' opacity='.16'%3E\
+      %3Cpath d='M127 156V148H230V138H308L321 119H353L375 131H390V120H425V128H480V156ZM326 110V70L333 48L340 70V110L347 116V118H319V116ZM321 110V86L324 79V108ZM342 109V79L345 86V111Z'/%3E\
+      %3Cpath fill-rule='evenodd' d='M358 120V28H367V121ZM361 38V112H364V38ZM340 53V49H360V53ZM346 76V72H360V76ZM373 121V88L381 45H385L398 121H392L383 62L378 93V121ZM369 48V41H453L471 48ZM384 58V50H403V58Z'/%3E\
+    %3C/g%3E\
+    %3Cg fill='none' stroke='%236d838f' opacity='.24'%3E\
+      %3Cpath d='M383 42V14L457 44M383 14L371 44M439 48V83L444 86L437 88M364 29V10M284 75V46M199 86H218M210 85V69M178 134V58M99 77H247M247 104H123M348 122L361 98V26M399 121L374 93M376 121L393 99M260 22H302M281 9V37'/%3E\
+      %3Cpath stroke-width='4' stroke-dasharray='1 5' d='M107 71H148M409 138H480'/%3E\
+    %3C/g%3E%3C/svg%3E");
+}
+
+/* Command-specific plates. Unknown commands inherit the manual illustration. */
+[data-ridge-kind="plant"] {
+  --rg-art: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 480 156'%3E\
+    %3Cg fill='%2378888d' opacity='.13'%3E%3Ccircle cx='365' cy='83' r='66'/%3E\
+    %3Cpath d='M0 156L98 140H142V117H163V138H178V103H192V86H209V132H225V73H239V109H273V91H300V118H380V98H463V80H480V156Z'/%3E%3C/g%3E\
+    %3Cpath fill='%23697d87' opacity='.2' fill-rule='evenodd' d='M62 156L167 146H203V126L247 101V125L289 100V123L330 98V127H344L350 29H365L371 125H391L395 56H408L415 129H425V86H457V111H480V156ZM352 39H363V46H352ZM397 65H407V71H397ZM216 134H235V140H216ZM246 134H265V140H246ZM276 134H295V140H276ZM306 134H325V140H306Z'/%3E\
+    %3Cg stroke='%23758991' fill='none' opacity='.31'%3E%3Cpath d='M95 126H158V92H186M104 121H153V87H186M175 125V77H211V98L269 68H319V117M281 102V75H315V113M345 56H369M345 61H369M388 79H415M419 85V77H469V103M413 115H475M213 54H251M232 35V73M333 20H387M377 10V48'/%3E%3Cpath stroke-dasharray='1 6' stroke-width='5' d='M80 139H145M425 123H479'/%3E%3C/g%3E%3C/svg%3E");
+}
+[data-ridge-kind="cargo"] {
+  --rg-art: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 480 156'%3E\
+    %3Cpath fill='%2370808d' opacity='.14' d='M0 156L148 145H201V110H252V87H295V140H340V101H424V75H480V156ZM155 137L179 43H357V54H195L168 137ZM267 88L288 13H475V26H302L283 88ZM420 78L403 24H418L434 78Z'/%3E\
+    %3Cg stroke='%2370808d' opacity='.24' fill='none'%3E%3Cpath d='M124 145H463M85 150H480M294 9H474M185 39H354M194 55L210 110M298 27L314 94M231 55V76H251V55M339 27V53H379V27M337 53L321 64H397L379 53M95 98H160M127 83V113'/%3E\
+    %3Cpath stroke-width='3' d='M215 142V120H287V142ZM292 142V120H364V142ZM369 142V120H441V142ZM255 115V93H327V115ZM332 115V93H404V115ZM322 87V65H395V87Z'/%3E\
+    %3Cpath stroke-width='16' stroke-dasharray='4 4' d='M220 131H284M297 131H361M374 131H438M260 104H324M337 104H401M327 76H391'/%3E%3C/g%3E%3C/svg%3E");
+}
+[data-ridge-kind="fleet"] {
+  --rg-art: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 480 156'%3E\
+    %3Cg fill='none' stroke='%23788a99' opacity='.24'%3E%3Ccircle cx='342' cy='82' r='68' stroke-dasharray='78 8 12 3'/%3E%3Ccircle cx='342' cy='82' r='62' stroke-dasharray='1 6'/%3E%3Cpath d='M90 148L286 99M146 151L292 113M170 112L268 87M330 18H355M342 6V31M419 89H464M439 71V108M205 66L267 51M183 64L264 45M361 155L478 126'/%3E%3C/g%3E\
+    %3Cg fill='%2377849a' opacity='.21'%3E%3Cpath fill-rule='evenodd' d='M248 94L303 75L276 43L304 42L350 62L396 50L447 54L423 67L365 84L320 125L278 135L312 96L263 108ZM363 66L399 58L414 60L392 66L362 72ZM312 80L272 92L282 95L335 79ZM270 110L299 103L291 114L274 118ZM241 85L268 76L283 78L253 89Z'/%3E\
+    %3Cpath d='M244 44L261 38L252 27L263 26L278 34L312 30L285 41L268 55L253 58L263 46L248 50ZM365 124L389 115L377 102L393 103L407 111L449 105L423 118L401 138L375 144L392 126L371 132Z'/%3E%3C/g%3E%3C/svg%3E");
+}
+[data-ridge-kind="market"] {
+  --rg-art: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 480 156'%3E\
+    %3Cg fill='%23768790' opacity='.14'%3E%3Ccircle cx='363' cy='82' r='63'/%3E%3Cpath d='M0 156L121 139V111H134V136H145V89H161V130H183V65H198V99H214V75H232V127H262V55H295V114H365V61H401V84H425V48H441V91H462V68H480V156Z'/%3E%3C/g%3E\
+    %3Cpath fill='%23687e84' opacity='.19' d='M78 156L156 144H208V118H230V86L254 63V139H265V106H287V128H303V42L336 20V129H345V71H360V94H372V79L394 66V126H404V109H437V92H452V111H480V156Z'/%3E\
+    %3Cg stroke='%23788891' fill='none' opacity='.28'%3E%3Cpath d='M333 22V5M327 26V15M389 70V44M218 78V31M150 55H287M288 146H478M403 34H454M435 17V41M100 121L176 90L267 101L358 52L398 56L480 22'/%3E%3Cpath stroke-width='2' stroke-dasharray='2 4' d='M309 47V133M315 43V133M321 39V133M327 35V133M378 84V121M385 80V121M238 88V137M244 82V137'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+:root[data-ridge] {
+  --rg-lines: #bfdcf011;
+  --rg-marks: #def1ff29;
+  &[data-ridge-tactical] { --rg-lines: #26323a0e; --rg-marks: #26323a2b; }
+  &[data-ridge-grid="squares"] {
+    --rg-grid: linear-gradient(var(--rg-lines) 1px, transparent 1px) 0 0 / 48px 48px,
+      linear-gradient(90deg, var(--rg-lines) 1px, transparent 1px) 0 0 / 48px 48px;
+  }
+  &[data-ridge-grid="dots"] {
+    --rg-grid: radial-gradient(circle, var(--rg-marks) .8px, transparent 1px) 0 0 / 18px 18px;
+  }
+  &[data-ridge-grid="survey"] {
+    --rg-grid: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cpath d='M60 0v120M0 60h120' stroke='%238196a4' opacity='.07'/%3E%3Cpath d='M60 55v10M55 60h10' stroke='%238196a4' opacity='.43'/%3E%3C/svg%3E") 0 0 / 120px 120px,
+      radial-gradient(circle, var(--rg-lines) .8px, transparent 1px) 0 0 / 24px 24px;
+  }
+  --rg-backdrop: none;
+  /* At 100% use the original single background. Below that, paint only
+     the fractional layer; above it, add a second, translucent impression. */
+  [class*="Tile__tile___"] {
+    --rg-plate: var(--rg-art, none) right bottom / min(86%, 520px) auto no-repeat;
+    --rg-backdrop: var(--rg-solid-art, var(--rg-plate)), var(--rg-solid-grid, var(--rg-grid, none));
+  }
+  &[data-ridge-fade-grid] [class*="Tile__tile___"]::before,
+  &[data-ridge-fade-scene] [class*="TileFrame__frame___"]::before {
+    content: ''; position: absolute; inset: 0; pointer-events: none;
+    background: var(--rg-grid, none); opacity: var(--rg-grid-alpha);
+  }
+  &[data-ridge-fade-scene] [class*="TileFrame__frame___"]::before {
+    background: var(--rg-plate); opacity: var(--rg-scene-alpha); mix-blend-mode: screen;
+  }
+  &[data-ridge-fade-scene][data-ridge-tactical] [class*="TileFrame__frame___"]::before { mix-blend-mode: multiply; }
+
+  /* Read-only facts and recipes sit on two opaque layers in APEX. Only
+     soften these surfaces; leave input fields and action states solid. */
+  &:is([data-ridge-scene], [data-ridge-grid], [data-ridge-auto]) [class*="TileFrame__body___"] [class*="FormComponent__containerPassive___"] {
+    background: #29323b4d !important;
+    & [class*="StaticInput__static___"] { background: transparent !important; }
+  }
+  &[data-ridge-tactical]:is([data-ridge-scene], [data-ridge-grid], [data-ridge-auto]) [class*="TileFrame__body___"] [class*="FormComponent__containerPassive___"] {
+    background: #697b890d !important;
+  }
+}

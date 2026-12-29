@@ -1,0 +1,12 @@
+# Local packages and build output
+/*.zip
+/*.xpi
+/dist/
+__pycache__/
+*.py[cod]
+
+# Editor and OS files
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db

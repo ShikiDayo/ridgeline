@@ -1,0 +1,129 @@
+/* Original 32-unit stencils. Only replace Refined PrUn's primary pictogram.
+   The game's palette, quantities, foreground labels and secondary badges stay live. */
+:root[data-ridge][data-ridge-icons] [class*="ColoredIcon__container___"] {
+  &.rp-ticker-RAT {
+    --rg-symbol: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill-rule='evenodd' d='M2 9L7 4H25L30 9V27H2ZM5 9H27L24 6H8ZM11 15V19H14V22H18V19H21V15H18V12H14V15Z'/%3E%3C/svg%3E");
+  }
+  &.rp-ticker-DW {
+    --rg-symbol: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill-rule='evenodd' d='M11 1H21V5H11ZM11 6H21L26 12V28L23 31H9L6 28V12ZM9 13H23V11H9ZM16 14Q6 26 16 26Q26 26 16 14Z'/%3E%3C/svg%3E");
+  }
+  &.rp-ticker-H2O {
+    --rg-symbol: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill-rule='evenodd' d='M16 1L26 16A11 11 0 1 1 6 16ZM8 19Q7 27 16 28V25Q11 25 11 19Z'/%3E%3C/svg%3E");
+  }
+  &.rp-ticker-OVE {
+    --rg-symbol: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill-rule='evenodd' d='M10 2H13V9H19V2H22V9L26 14L29 29H18L16 20L14 29H3L6 14L10 9ZM11 12V16H21V12Z'/%3E%3C/svg%3E");
+  }
+  &.rp-ticker-PWO {
+    --rg-symbol: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill-rule='evenodd' d='M10 2L16 8L22 2L28 6L31 21L26 23L23 14L25 30H7L9 14L6 23L1 21L4 6ZM15 10V28H17V10ZM18 12H23V15H18Z'/%3E%3C/svg%3E");
+  }
+  &.rp-ticker-COF {
+    --rg-symbol: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill-rule='evenodd' d='M3 9H24V11H31V19L23 23L20 26H8L3 20ZM24 14V19L28 17V14ZM1 28H28V30H1ZM8 2H11L9 7H6ZM15 2H18L16 7H13Z'/%3E%3C/svg%3E");
+  }
+  &.rp-ticker-C {
+    --rg-symbol: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill-rule='evenodd' d='M16 1L29 8V24L16 31L3 24V8ZM16 5L7 10V21L16 26L25 21V10ZM16 9L22 12V19L16 22L10 19V12Z'/%3E%3C/svg%3E");
+  }
+  &.rp-ticker-FF {
+    --rg-symbol: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill-rule='evenodd' d='M4 3H21V7L26 12V29H4ZM7 6V10H16V6ZM8 13L13 19L8 25H12L15 21L18 25H22L17 19L22 13H18L15 17L12 13ZM24 3L30 8L28 10L22 5Z'/%3E%3C/svg%3E");
+  }
+  &.rp-ticker-SF {
+    --rg-symbol: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill-rule='evenodd' d='M13 1H19L23 8V23H9V8ZM3 14L7 10V25L3 29ZM29 14L25 10V25L29 29ZM11 25H21L16 31ZM13 7V14H19V7Z'/%3E%3C/svg%3E");
+  }
+  &:is(.rp-ticker-O, .rp-ticker-N, .rp-ticker-H, .rp-ticker-HE, .rp-ticker-HE3) {
+    --rg-symbol: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill-rule='evenodd' d='M1 12L9 7L17 12V21L9 26L1 21ZM4 14V19L9 22L14 19V14L9 11ZM17 7L23 3L30 7V14L23 18L19 16V11L15 9ZM20 21L25 18L30 21V27L25 30L20 27Z'/%3E%3C/svg%3E");
+  }
+  &:is(.rp-ticker-FEO, .rp-ticker-ALO, .rp-ticker-CUO, .rp-ticker-AUO, .rp-ticker-TIO, .rp-ticker-LIO) {
+    --rg-symbol: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill-rule='evenodd' d='M2 22L6 10L15 2L22 4L30 15L27 25L16 30ZM8 11L13 15L20 7L15 5ZM5 21L12 25L11 17L8 14ZM15 17L17 26L25 23L27 16L21 11Z'/%3E%3C/svg%3E");
+  }
+  &:is(.rp-ticker-GRN, .rp-ticker-MAI, .rp-ticker-NUT) {
+    --rg-symbol: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill-rule='evenodd' d='M15 12L11 7L16 1L21 7L17 12ZM6 7L14 12V18L6 14ZM26 7L18 12V18L26 14ZM6 17L14 21V27L6 24ZM26 17L18 21V27L26 24ZM15 13H17V31H15Z'/%3E%3C/svg%3E");
+  }
+  &:is(.rp-ticker-MCG, .rp-ticker-SEA, .rp-ticker-INS) {
+    --rg-symbol: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill-rule='evenodd' d='M2 8L15 2L30 9L16 16ZM2 11L16 19L30 12V17L16 24L2 16ZM2 20L16 27L30 20V24L16 31L2 24Z'/%3E%3C/svg%3E");
+  }
+  &:is(.rp-ticker-BBH, .rp-ticker-LBH, .rp-ticker-RBH, .rp-ticker-ABH, .rp-ticker-HCB, .rp-ticker-MCB, .rp-ticker-SCB) {
+    --rg-symbol: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill-rule='evenodd' d='M2 9L16 2L30 9V23L16 30L2 23ZM8 9L16 13L24 9L16 5ZM5 12V21L14 26V17ZM18 17V26L27 21V12Z'/%3E%3C/svg%3E");
+  }
+  &:is(.rp-ticker-BDE, .rp-ticker-LDE, .rp-ticker-RDE, .rp-ticker-ADE) {
+    --rg-symbol: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill-rule='evenodd' d='M4 3H28V29H4ZM8 7V25H11V7ZM14 7V25H17V7ZM20 7V25H23V7Z'/%3E%3C/svg%3E");
+  }
+  &:is(.rp-ticker-BSE, .rp-ticker-LSE, .rp-ticker-RSE, .rp-ticker-ASE, .rp-ticker-TRU) {
+    --rg-symbol: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill-rule='evenodd' d='M2 4H30V28H2ZM6 8L16 14L26 8ZM6 24H26L16 18ZM6 11V21L13 16ZM26 11L19 16L26 21Z'/%3E%3C/svg%3E");
+  }
+  &:is(.rp-ticker-BTA, .rp-ticker-LTA, .rp-ticker-RTA, .rp-ticker-ATA) {
+    --rg-symbol: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill-rule='evenodd' d='M2 3H30V29H2ZM5 6V26H14V6ZM18 6V26H27V6ZM7 13L11 8H13L7 16ZM19 19L25 12V16L19 23Z'/%3E%3C/svg%3E");
+  }
+  &:is(.rp-ticker-MB, .rp-ticker-MPC, .rp-ticker-TRN) {
+    --rg-symbol: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill-rule='evenodd' d='M6 6H26V26H6ZM10 10V22H22V10ZM13 13H19V19H13ZM9 1H13V5H9ZM19 1H23V5H19ZM9 27H13V31H9ZM19 27H23V31H19ZM1 9H5V13H1ZM1 19H5V23H1ZM27 9H31V13H27ZM27 19H31V23H27Z'/%3E%3C/svg%3E");
+  }
+  &.rp-ticker-CPU {
+    --rg-symbol: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill-rule='evenodd' d='M6 2H26L30 6V26L26 30H6L2 26V6ZM14 5V12L8 8L6 12L12 16L6 20L8 24L14 20V27H18V20L24 24L26 20L20 16L26 12L24 8L18 12V5Z'/%3E%3C/svg%3E");
+  }
+  &.rp-ticker-MED {
+    --rg-symbol: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill-rule='evenodd' d='M3 7H10V2H22V7H29V28H3ZM13 5V7H19V5ZM13 11V15H9V20H13V24H19V20H23V15H19V11Z'/%3E%3C/svg%3E");
+  }
+  &.rp-ticker-PG {
+    --rg-symbol: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill-rule='evenodd' d='M5 4H12V11H5ZM18 2L25 5L22 12L15 9ZM2 17L9 13L13 20L6 24ZM15 14H22V21H15ZM26 12H31V18H26ZM12 24H19V31H12ZM23 24L28 21L31 27L26 30Z'/%3E%3C/svg%3E");
+  }
+  &.rp-ticker-PPA {
+    --rg-symbol: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill-rule='evenodd' d='M3 3H29L22 23H10ZM9 8V11H23V8ZM11 25H21V30H11Z'/%3E%3C/svg%3E");
+  }
+  &:is(.rp-ticker-FE, .rp-ticker-CU, .rp-ticker-AU, .rp-ticker-AL, .rp-ticker-TI, .rp-ticker-SI, .rp-ticker-W) {
+    --rg-symbol: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill-rule='evenodd' d='M2 18L11 7H27L31 15L21 26H5ZM7 17L9 22H19L17 17ZM20 16L22 21L28 14L26 10Z'/%3E%3C/svg%3E");
+  }
+  &:is(.rp-ticker-VEG, .rp-ticker-HER, .rp-ticker-ALG) {
+    --rg-symbol: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill-rule='evenodd' d='M15 25L4 14V5L14 10L17 17L20 11L29 6L28 17L18 25V31H15ZM16 10L12 6L17 1L21 6Z'/%3E%3C/svg%3E");
+  }
+  &.rp-ticker-MUS {
+    --rg-symbol: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill-rule='evenodd' d='M1 17Q2 3 16 3Q30 3 31 17L29 20H3ZM12 22H20L22 30H10ZM9 8L5 14H8L12 8Z'/%3E%3C/svg%3E");
+  }
+  &.rp-ticker-MTP {
+    --rg-symbol: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill-rule='evenodd' d='M4 12L16 3L26 5L30 14L25 24L13 29L4 25L1 19ZM18 10A4 4 0 1 0 26 10A4 4 0 1 0 18 10ZM5 19L8 23L17 22L15 19L10 20L8 17Z'/%3E%3C/svg%3E");
+  }
+  &:is(.rp-ticker-FIM, .rp-ticker-MEA, .rp-ticker-FOD) {
+    --rg-symbol: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill-rule='evenodd' d='M2 15H30L26 25L21 27V30H11V27L6 25ZM4 13L8 7L15 6L21 2L23 4L19 7H25L28 13Z'/%3E%3C/svg%3E");
+  }
+  &:is(.rp-ticker-CAF, .rp-ticker-BEA) {
+    --rg-symbol: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill-rule='evenodd' d='M2 24Q1 8 19 2L25 2L15 15L5 28ZM8 30L18 17L28 4Q34 16 20 27L14 30Z'/%3E%3C/svg%3E");
+  }
+  &:is([data-ridge-catalog] [class*="rp-ticker-"]), &:is(
+    .rp-ticker-RAT, .rp-ticker-DW, .rp-ticker-H2O, .rp-ticker-OVE, .rp-ticker-PWO, .rp-ticker-COF,
+    .rp-ticker-C, .rp-ticker-FF, .rp-ticker-SF, .rp-ticker-O, .rp-ticker-N, .rp-ticker-H,
+    .rp-ticker-HE, .rp-ticker-HE3, .rp-ticker-FEO, .rp-ticker-ALO, .rp-ticker-CUO, .rp-ticker-AUO,
+    .rp-ticker-TIO, .rp-ticker-LIO, .rp-ticker-GRN, .rp-ticker-MAI, .rp-ticker-NUT, .rp-ticker-MCG,
+    .rp-ticker-SEA, .rp-ticker-INS, .rp-ticker-BBH, .rp-ticker-LBH, .rp-ticker-RBH, .rp-ticker-ABH,
+    .rp-ticker-HCB, .rp-ticker-MCB, .rp-ticker-SCB, .rp-ticker-BDE, .rp-ticker-LDE, .rp-ticker-RDE,
+    .rp-ticker-ADE, .rp-ticker-BSE, .rp-ticker-LSE, .rp-ticker-RSE, .rp-ticker-ASE, .rp-ticker-TRU,
+    .rp-ticker-BTA, .rp-ticker-LTA, .rp-ticker-RTA, .rp-ticker-ATA, .rp-ticker-CPU, .rp-ticker-MB,
+    .rp-ticker-MPC, .rp-ticker-TRN, .rp-ticker-MED, .rp-ticker-PG, .rp-ticker-PPA, .rp-ticker-FE,
+    .rp-ticker-CU, .rp-ticker-AU, .rp-ticker-AL, .rp-ticker-TI, .rp-ticker-SI, .rp-ticker-W,
+    .rp-ticker-VEG, .rp-ticker-HER, .rp-ticker-ALG, .rp-ticker-MUS, .rp-ticker-MTP, .rp-ticker-FIM,
+    .rp-ticker-MEA, .rp-ticker-FOD, .rp-ticker-CAF, .rp-ticker-BEA
+  ) {
+    &::before {
+      content: '' !important;
+      pointer-events: none;
+      position: absolute;
+      inset: 4% !important;
+      transform: none !important;
+      opacity: .42 !important;
+      background: currentColor;
+      mask: var(--rg-symbol, url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M2 9L16 2L30 9L16 16ZM2 12L14 19V31L2 24ZM18 19L30 12V24L18 31Z'/%3E%3C/svg%3E")) center / contain no-repeat;
+    }
+    & [class*="ColoredIcon__label___"] {
+      position: relative;
+      text-shadow: 0 1px 2px #101318, 0 0 3px #101318;
+    }
+    /* Full-size inventory cards have room for a separate name band.
+       Keep the compact recipe and table labels in their original positions. */
+    &[style*="width: 48px"] {
+      &::before { inset: 34% 13% 8% 7% !important; opacity: .9 !important; }
+      & [class*="ColoredIcon__labelContainer___"] {
+        background: #101519cc;
+        height: 30%;
+        color: #fff;
+        font: 700 11px/1 var(--rg-mono);
+        letter-spacing: .05em;
+      }
+    }
+  }
+}

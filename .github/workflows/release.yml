@@ -1,0 +1,105 @@
+name: Release RIDGELINE
+
+on:
+  push:
+    tags: ['v[0-9]+.[0-9]+.[0-9]+']
+
+permissions: {}
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  build:
+    if: github.event.created && !github.event.deleted
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    outputs:
+      commit: ${{ steps.checkout.outputs.commit }}
+      artifact: ${{ steps.upload.outputs.artifact-id }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        id: checkout
+        with:
+          persist-credentials: false
+
+      - name: Check release tag and notes
+        run: |
+          version=$(jq -er .version extension/manifest.json)
+          if [[ ! $GITHUB_REF_NAME =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ || $GITHUB_REF_NAME != "v$version" ]]; then
+            echo "::error::Expected tag v$version from extension/manifest.json"
+            exit 1
+          fi
+          if ! grep -q '[^[:space:]]' "releases/$GITHUB_REF_NAME.md"; then
+            echo "::error::Missing or empty release notes: releases/$GITHUB_REF_NAME.md"
+            exit 1
+          fi
+
+      - name: Test and package both extensions
+        run: |
+          for script in extension/*.js; do node --check "$script"; done
+          node tools/settings.test.mjs
+          python3 tools/package.py
+          mkdir dist
+          cp RIDGELINE-Chromium.zip RIDGELINE-Firefox.zip dist/
+          cp "releases/$GITHUB_REF_NAME.md" dist/notes.md
+          cd dist
+          sha256sum RIDGELINE-Chromium.zip RIDGELINE-Firefox.zip > SHA256SUMS
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        id: upload
+        with:
+          name: release-${{ github.run_attempt }}
+          path: dist/
+          if-no-files-found: error
+          retention-days: 7
+
+  publish:
+    needs: build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      # Use only the artifact from this build; never run repository code here.
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          artifact-ids: ${{ needs.build.outputs.artifact }}
+          merge-multiple: true
+          path: dist
+
+      - name: Verify and publish as github-actions[bot]
+        working-directory: dist
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BUILD_COMMIT: ${{ needs.build.outputs.commit }}
+        run: |
+          sha256sum --check --strict SHA256SUMS
+          api="repos/$GITHUB_REPOSITORY"
+          current=$(gh api --method GET "$api/commits" -f sha="$GITHUB_REF" -F per_page=1 --jq '.[0].sha')
+          if [[ -z $BUILD_COMMIT || $current != "$BUILD_COMMIT" ]]; then
+            echo '::error::The tag no longer points to the tested commit.'
+            exit 1
+          fi
+
+          # A previous attempt may already have published or left a partial draft.
+          state=$(gh api --paginate "$api/releases?per_page=100" | jq -r --arg tag "$GITHUB_REF_NAME" \
+            '.[] | select(.tag_name == $tag) | if .draft then "draft" else "published" end')
+          if [[ $state == published ]]; then
+            echo 'Release already published; leaving it unchanged.'
+            exit 0
+          elif [[ -n $state ]]; then
+            echo '::error::Review the existing draft before retrying. No assets were replaced.'
+            exit 1
+          fi
+
+          gh release create "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" --verify-tag \
+            --title "RIDGELINE ${GITHUB_REF_NAME#v}" --notes-file notes.md \
+            RIDGELINE-Chromium.zip RIDGELINE-Firefox.zip SHA256SUMS

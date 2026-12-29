@@ -1,0 +1,46 @@
+/* Industrial shares the daylight component rules, not the graphite palette. */
+:root[data-ridge][data-ridge-industrial] {
+  --rg-base: #aaa693;
+  --rg-paper: #f4f1e8;
+  --rg-head: #171815;
+  --rg-title: #f9f6ec;
+  --rg-ink: #171815;
+  [class^="Frame__foot___"], [class^="Head__container___"], [class^="Frame__sidebar___"] {
+    background-color: #121411 !important;
+  }
+  [class^="Frame__sidebar___"] { background-image: none !important; }
+  [class^="Frame__toggle___"], [class*="HeadItem__container___"], [class*="Dock__item___"] { background: #30312b !important; }
+  [class*="TileFrame__header___"] {
+    background: linear-gradient(90deg, var(--rg-head) 76%, #282923 76%) !important;
+    box-shadow: inset 0 -2px var(--rg-accent);
+  }
+  [class*="TileFrame__title___"] { letter-spacing: .06em; }
+  [class*="TileFrame__cmd___"] { background: var(--rg-accent); color: var(--rg-ink) !important; }
+  [class*="TileFrame__cmd___"]::before { content: none; }
+  [class*="ContextControls__container___"], [class*="ContextControls__item___"]:not(:hover,[class*="ContextControls__activeContext___"]) {
+    background: #373831 !important;
+  }
+  [class*="TileFrame__body___"], [class*="MainState__sidebar___"] {
+    --rg-text: #1c1e19;
+    --rg-muted: #59594e;
+    --rg-edge: #bfbbaa;
+    --rg-raised: #ddd9c9;
+    --rg-link: #245c60;
+    --rg-field: #fffef9;
+    scrollbar-color: #68695e #dedacc;
+    & :is(thead th,tfoot th) { background: #d7d2c1; }
+    & tbody tr:hover { background-color: #c3a34526; }
+    & [class*="GridItemView__container___"] { border-color: #bcb7a5; }
+    & :is([class*="MaterialInformation__description___"], [class*="BuildingInformation__description___"],
+      [class*="MaterialInformation__duration___"], [class*="BuildingInformation__duration___"],
+      [class*="ResourceTable__gridContainer___"], [class*="EnvironmentTable__gridContainer___"]) { background-color: #e7e3d6 !important; }
+  }
+  [class*="SectionHeader__container___"], [class*="CollapsibleSection__header___"], [class*="ui__header2___"], [class*="SiteProductionLines__headerName___"] {
+    background: linear-gradient(90deg,var(--rg-accent) 6px, #2a2b25 6px) !important;
+  }
+  [class*="FormComponent__containerPassive___"], [class*="FormComponent__containerActive___"], [class*="StaticInput__static___"] {
+    background: #edeade !important;
+    & > label, & > [class*="FormComponent__label___"] { background: #ddd9c9 !important; color: #24241e !important; box-shadow: inset 2px 0 #918d7b; }
+  }
+  [class*="Button__btn___"]:is([class*="Button__dark___"], [class*="Button__neutral___"]) { background: #34352e !important; }
+}

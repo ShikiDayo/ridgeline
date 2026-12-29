@@ -1,0 +1,26 @@
+{
+  "manifest_version": 3,
+  "name": "__MSG_extensionName__",
+  "version": "1.5.0",
+  "default_locale": "en",
+  "description": "__MSG_extensionDescription__",
+  "permissions": ["storage"],
+  "icons": {"16": "icon16.png", "32": "icon32.png", "48": "icon48.png", "128": "icon128.png"},
+  "action": {
+    "default_title": "__MSG_actionTitle__",
+    "default_popup": "popup.html"
+  },
+  "content_scripts": [{
+    "matches": ["https://apex.prosperousuniverse.com/*"],
+    "css": ["palette.css", "theme.css", "tactical.css", "industrial.css", "materials.css", "catalog.css", "scenery.css", "space.css", "chart.css", "instruments.css"],
+    "js": ["settings.js", "instruments.js", "content.js"],
+    "run_at": "document_start"
+  }],
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "ridgeline-apex@prun-theme.local",
+      "strict_min_version": "140.0",
+      "data_collection_permissions": {"required": ["none"]}
+    }
+  }
+}

@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en" data-ridge="amber">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RIDGELINE / APEX</title>
+  <link rel="stylesheet" href="palette.css">
+  <link rel="stylesheet" href="scenery.css">
+  <link rel="stylesheet" href="space.css">
+  <link rel="stylesheet" href="popup.css">
+  <script defer src="settings.js"></script>
+  <script defer src="i18n.js"></script>
+  <script defer src="popup.js"></script>
+</head>
+<body>
+  <header>
+    <div class="id"><i></i> APEX <b>//</b> <span data-i18n="module"></span></div>
+    <h1>RIDGELINE</h1>
+    <div class="subtitle">PROSPEROUS UNIVERSE</div>
+    <span class="serial" aria-hidden="true">R–04</span>
+  </header>
+  <main>
+    <label class="master"><span data-i18n="enabled"></span><input id="enabled" type="checkbox" role="switch" checked></label>
+    <nav data-label="sections">
+      <button aria-controls="style" aria-pressed="true" data-i18n="style"></button>
+      <button aria-controls="layers" aria-pressed="false" data-i18n="layers"></button>
+      <button aria-controls="maps" aria-pressed="false" data-i18n="maps"></button>
+      <button aria-controls="signals" aria-pressed="false" data-i18n="signals"></button>
+      <button aria-controls="profiles" aria-pressed="false" data-i18n="profiles"></button>
+    </nav>
+    <fieldset id="options" disabled>
+      <section id="style">
+      <fieldset class="palette layouts">
+        <legend data-i18n="layout"></legend>
+        <label><input type="radio" name="layout" value="ridge" checked><span>Ridgeline</span></label>
+        <label><input type="radio" name="layout" value="tactical"><span data-i18n="tactical"></span></label>
+        <label><input type="radio" name="layout" value="industrial"><span data-i18n="industrial"></span></label>
+      </fieldset>
+      <fieldset class="palette">
+        <legend data-i18n="accent"></legend>
+        <label data-ridge="amber"><input type="radio" name="accent" value="amber" checked><span data-i18n="amber"></span></label>
+        <label data-ridge="ice"><input type="radio" name="accent" value="ice"><span data-i18n="ice"></span></label>
+        <label data-ridge="coral"><input type="radio" name="accent" value="coral"><span data-i18n="coral"></span></label>
+      </fieldset>
+      <label class="row"><span data-i18n="light"></span><input id="light" type="checkbox" role="switch" checked></label>
+      <fieldset class="palette grids">
+        <legend data-i18n="icons"></legend>
+        <label><input type="radio" name="icons" value="native" checked><span data-i18n="native"></span></label>
+        <label><input type="radio" name="icons" value="basic"><span data-i18n="basic"></span></label>
+        <label><input type="radio" name="icons" value="full"><span data-i18n="full"></span></label>
+      </fieldset>
+      <p data-i18n="iconsHint"></p>
+      <label class="row"><span data-i18n="chartLight"></span><input id="chartLight" type="checkbox" role="switch"></label>
+      <p data-i18n="chartHint"></p>
+      </section>
+      <section id="layers" hidden>
+      <label class="row"><span data-i18n="autoScene"></span><input id="autoScene" type="checkbox" role="switch"></label>
+      <p data-i18n="autoSceneHint"></p>
+      <fieldset class="palette samples scenes">
+        <legend data-i18n="scene"></legend>
+        <label><input type="radio" name="scene" value="none" checked><span data-i18n="none"></span></label>
+        <label><input type="radio" name="scene" value="ridge"><span data-ridge-scene="ridge" data-i18n="ridge"></span></label>
+        <label><input type="radio" name="scene" value="orbit"><span data-ridge-scene="orbit" data-i18n="orbit"></span></label>
+        <label><input type="radio" name="scene" value="port"><span data-ridge-scene="port" data-i18n="port"></span></label>
+      </fieldset>
+      <label class="level"><span data-i18n="sceneLevel"></span><input id="sceneLevel" type="range" min="0" max="200" step="5" value="100"><output for="sceneLevel">100%</output></label>
+      <fieldset class="palette grids">
+        <legend data-i18n="grid"></legend>
+        <label><input type="radio" name="grid" value="none"><span data-i18n="none"></span></label>
+        <label><input type="radio" name="grid" value="survey" checked><span data-i18n="survey"></span></label>
+        <label><input type="radio" name="grid" value="squares"><span data-i18n="squares"></span></label>
+        <label><input type="radio" name="grid" value="dots"><span data-i18n="dots"></span></label>
+      </fieldset>
+      <label class="level"><span data-i18n="grid"></span><input id="gridLevel" type="range" min="0" max="200" step="5" value="100"><output for="gridLevel">100%</output></label>
+      </section>
+      <section id="maps" hidden>
+      <fieldset class="palette samples skies">
+        <legend data-i18n="space"></legend>
+        <label><input type="radio" name="space" value="none" checked><span>APEX</span></label>
+        <label><input type="radio" name="space" value="graphite"><span data-ridge-space="graphite" data-i18n="graphite"></span></label>
+        <label><input type="radio" name="space" value="slate"><span data-ridge-space="slate" data-i18n="slate"></span></label>
+        <label><input type="radio" name="space" value="night"><span data-ridge-space="night" data-i18n="night"></span></label>
+        <label><input type="radio" name="space" value="aurora"><span data-ridge-space="aurora" data-i18n="aurora"></span></label>
+        <label><input type="radio" name="space" value="dawn"><span data-ridge-space="dawn" data-i18n="dawn"></span></label>
+      </fieldset>
+      <p data-i18n="spaceHint"></p>
+      <label class="row"><span data-i18n="hud"></span><input id="hud" type="checkbox" role="switch"></label>
+      <label class="row"><span data-i18n="mapLabels"></span><input id="mapLabels" type="checkbox" role="switch"></label>
+      <label class="row"><span data-i18n="mapIcons"></span><input id="mapIcons" type="checkbox" role="switch"></label>
+      <p data-i18n="mapIconsHint"></p>
+      <label class="row"><span data-i18n="shipTint"></span><input id="shipTint" type="checkbox" role="switch"></label>
+      <p data-i18n="shipTintHint"></p>
+      </section>
+      <section id="signals" hidden>
+        <h2 data-i18n="indicators"></h2>
+        <label class="row"><span data-i18n="idle"></span><input id="idle" type="checkbox" role="switch"></label>
+        <p data-i18n="idleHint"></p>
+        <label class="row"><span data-i18n="supply"></span><input id="supply" type="checkbox" role="switch"></label>
+        <p data-i18n="supplyHint"></p>
+        <label class="row"><span data-i18n="storageAlert"></span><input id="storageAlert" type="checkbox" role="switch"></label>
+        <p data-i18n="storageHint"></p>
+        <div class="key"><span data-i18n="warning"></span><span data-i18n="critical"></span></div>
+        <p data-i18n="signalsHint"></p>
+      </section>
+      <section id="profiles" hidden>
+        <h2 data-i18n="localProfiles"></h2>
+        <p data-i18n="profilesHint"></p>
+        <div id="slots"></div>
+        <p data-i18n="resetHint"></p>
+      </section>
+    </fieldset>
+    <footer>
+      <span role="status"></span>
+      <label class="language">
+        <svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.25">
+          <circle cx="8" cy="8" r="7"/><ellipse cx="8" cy="8" rx="3.2" ry="7"/><path d="M1 8h14"/>
+        </svg>
+        <select id="language" data-label="language" disabled>
+          <option value="auto" data-i18n="auto"></option>
+          <option value="en" lang="en">English</option>
+          <option value="ru" lang="ru">Русский</option>
+          <option value="zh-CN" lang="zh-CN">简体中文</option>
+        </select>
+      </label>
+      <button type="button" id="reset" data-i18n="reset"></button>
+    </footer>
+  </main>
+</body>
+</html>

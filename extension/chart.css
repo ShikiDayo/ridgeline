@@ -1,0 +1,110 @@
+/* Only the SVG stock plot, not the order book, map, or other chart widgets.
+   APEX uses bare lines for flat candles and rects for the volume histogram. */
+:root[data-ridge][data-ridge-chart-light] {
+  [class*="ChartContainer__chart___"]:has([class*="StockChart__container___"]),
+  [class*="StockChart__container___"] {
+    background: #f8fafb !important;
+    color: #172635 !important;
+    color-scheme: light;
+  }
+  [class*="StockChart__container___"] { container: rg-plot / size; }
+  [class*="StockChart__container___"] svg.react-stockchart {
+    --rg-up: #087958;
+    --rg-down: #bb392f;
+    --rg-average: #1264ac;
+    & .tick text { fill: #344755 !important; }
+    & .tick line { stroke: #ccd6dc !important; }
+    & .react-stockcharts-axis-domain { stroke: #8d9fa9 !important; }
+    & .react-stockcharts-cross-hair { stroke: #384b5c !important; }
+    & .react-stockcharts-candlestick :is(.up,[stroke="#5cb85c"]) { stroke: var(--rg-up) !important; }
+    & .react-stockcharts-candlestick :is(.down,[stroke="#d9534f"]) { stroke: var(--rg-down) !important; }
+    & :is(rect.up, .react-stockchart-text-background[fill="#5cb85c"]) { fill: var(--rg-up) !important; }
+    & :is(rect.down, .react-stockchart-text-background[fill="#d9534f"]) { fill: var(--rg-down) !important; }
+    & rect[fill="#aaaaaa"] { fill: #889eae !important; }
+    & [stroke="#3fa2de"] { stroke: var(--rg-average) !important; }
+    & text.react-stockcharts-tooltip, & text.react-stockcharts-tooltip tspan { fill: #142a39 !important; }
+    & text.react-stockcharts-tooltip .react-stockcharts-tooltip-label { fill: #325f79 !important; }
+    & .react-stockcharts-edgeindicator text { fill: white !important; }
+    /* A default 438px wide buffer has 15 date ticks and a 30px volume
+       scale. Keep all grid lines and prices, thin only crowded captions. */
+    @container rg-plot (width < 790px) {
+      & .react-stockcharts-x-axis g:has(> .tick:nth-child(9)) > .tick:nth-child(odd) text { visibility: hidden; }
+    }
+    @container rg-plot (height < 400px) {
+      & .react-stockcharts-y-axis g:has(> .tick:nth-child(4) line[x2="5"]) > .tick:not(:nth-child(3n+1)) text { visibility: hidden; }
+    }
+  }
+}
+
+/* POPR has its own SVG, not a price chart. Retain marker shapes and grid
+   positions; only the date captions need thinning as the buffer narrows. */
+:root[data-ridge] [class*="Population__graph___"] {
+  --rg-axis: #d3dee6;
+  --rg-gridline: #687782;
+  --rg-pio: #ffce58;
+  --rg-set: #77dcff;
+  --rg-tec: #71dcb0;
+  --rg-eng: #ff9484;
+  --rg-sci: #cbadff;
+  /* Match the series key to the six-button ALL / PIO / ... / SCI group,
+     not to the separate date-range selector. */
+  & [class*="RadioGroup__container___"]:has(> :nth-child(6):last-child) {
+    & > :nth-child(2) { --rg-key: var(--rg-pio); }
+    & > :nth-child(3) { --rg-key: var(--rg-set); }
+    & > :nth-child(4) { --rg-key: var(--rg-tec); }
+    & > :nth-child(5) { --rg-key: var(--rg-eng); }
+    & > :nth-child(6) { --rg-key: var(--rg-sci); }
+    & > :not(:first-child) [class*="RadioItem__value___"] {
+      position: relative;
+      &::after {
+        content: '';
+        position: absolute;
+        inset: auto 2px -2px;
+        height: 2px;
+        background: var(--rg-key);
+        pointer-events: none;
+      }
+    }
+  }
+}
+:root[data-ridge] [class*="PopulationChart__container___"] {
+  container: rg-population / inline-size;
+  background: var(--rg-panel);
+  & .tick text { fill: var(--rg-axis) !important; }
+  & .tick line, & .react-stockcharts-axis-domain { stroke: var(--rg-gridline) !important; }
+  & [stroke="#f7a600"] { --rg-series: var(--rg-pio); }
+  & [stroke="#de8d00"] { --rg-series: var(--rg-set); }
+  & [stroke="#c47300"] { --rg-series: var(--rg-tec); }
+  & [stroke="#ab5a00"] { --rg-series: var(--rg-eng); }
+  & [stroke="#914000"] { --rg-series: var(--rg-sci); }
+  & path.line, & .react-stockcharts-scatter > * { stroke: var(--rg-series, revert-layer); }
+  & .react-stockcharts-scatter > * { fill: var(--rg-series, revert-layer); fill-opacity: .85; }
+  & .react-stockcharts-x-axis g:has(> .tick) {
+    & > .tick text { font-size: 10px; }
+    & > .tick:first-child text { text-anchor: start; }
+    /* APEX normally draws 4, 13 and 6 ticks for 30, 90 and 180 days. */
+    @container rg-population (width < 640px) {
+      &:has(> .tick:nth-child(5)) > .tick:nth-child(even) text { visibility: hidden; }
+    }
+    @container rg-population (width < 1350px) {
+      &:has(> .tick:nth-child(9)) > .tick:nth-child(even) text { visibility: hidden; }
+    }
+    @container rg-population (width < 720px) {
+      &:has(> .tick:nth-child(9)) > .tick:nth-child(4n+3) text { visibility: hidden; }
+    }
+    @container rg-population (width < 390px) {
+      & > .tick:nth-child(even):not(:last-child) text { visibility: hidden; }
+      &:has(> .tick:nth-child(9)) > .tick:nth-child(5) text { visibility: hidden; }
+      &:has(> .tick:nth-child(5)):not(:has(> .tick:nth-child(9))) > .tick:nth-child(3) text { visibility: hidden; }
+    }
+  }
+}
+:root[data-ridge][data-ridge-tactical] [class*="Population__graph___"] {
+  --rg-axis: var(--rg-ink);
+  --rg-gridline: #899399;
+  --rg-pio: #985300;
+  --rg-set: #1263a0;
+  --rg-tec: #087354;
+  --rg-eng: #b43128;
+  --rg-sci: #7540a2;
+}

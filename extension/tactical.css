@@ -1,0 +1,261 @@
+/* Day console. Keep navigation, map overlays and stock charts dark by default.
+   Variables switch locally in tile bodies and the company drawer. */
+:root[data-ridge][data-ridge-tactical] {
+  --rg-base: #cbd0d1;
+  --rg-head: #171a1d;
+  --rg-title: #f7f8f6;
+  --rg-ink: #16191c;
+  --rg-sans: Bahnschrift, 'Arial Narrow', Arial, 'Noto Sans', sans-serif;
+  --rg-paper: #f6f7f7;
+  [class^="Frame__foot___"], [class^="Head__container___"], [class^="Frame__sidebar___"] {
+    background-color: #171a1d !important;
+  }
+  [class^="Frame__title___"] { color: #434a4f !important; }
+  :where([class^="Frame__toggle___"], [class*="HeadItem__container___"], [class*="Dock__item___"]) {
+    background: #262b2f !important;
+    font-weight: 600;
+  }
+  [class^="Frame__toggle___"] { font-family: var(--rg-mono) !important; }
+  [class*="Dock__create___"] {
+    background: var(--rg-accent) !important;
+    color: var(--rg-ink) !important;
+    clip-path: polygon(0 0, 100% 0, 100% calc(100% - 6px), calc(100% - 6px) 100%, 0 100%);
+  }
+  [class*="Tile__tile___"], [class*="Window__window___"] {
+    background: var(--rg-backdrop), var(--rg-paper) !important;
+    background-blend-mode: multiply, normal, normal, normal !important;
+    box-shadow: 0 0 0 1px #767f82, 0 3px 7px #171a1d26 !important;
+  }
+  [class*="Tile__tile___"]:is(:focus-within,:hover) { box-shadow: 0 0 0 1px #111518, 0 3px 10px #171a1d38 !important; }
+  [class*="Window__window___"] { background: #2a3033 !important; box-shadow: 0 0 0 1px #101214, 0 12px 30px #12191e66 !important; }
+  [class*="Tile__tile___"][class*="Tile__warning___"] { box-shadow: 0 0 0 2px #c33327 !important; }
+  [class*="TileFrame__header___"] {
+    background: linear-gradient(90deg,var(--rg-accent) 4px,var(--rg-head) 4px) !important;
+  }
+  [class*="TileFrame__title___"] { font-weight: 800 !important; letter-spacing: .035em; }
+  /* Refined PrUn exposes the command as a class, independent of UI language. */
+  :is(.rp-command-MU,.rp-command-MS,.rp-command-PLI,.rp-command-SYSI) {
+    --rg-unit: polygon(0 19%,32% 5%,68% 20%,100% 5%,100% 81%,68% 95%,32% 80%,0 95%,0 19%,31% 9%,31% 77%,39% 80%,39% 14%,64% 25%,64% 88%,71% 88%,71% 24%,100% 9%,100% 5%);
+  }
+  :is(.rp-command-BS,.rp-command-BUI,.rp-command-BBC,.rp-command-PROD,.rp-command-PRODQ) {
+    --rg-unit: polygon(0 94%,0 44%,31% 24%,31% 45%,62% 24%,62% 44%,72% 44%,72% 6%,95% 6%,100% 94%,81% 94%,81% 67%,66% 67%,66% 94%,47% 94%,47% 67%,32% 67%,32% 94%);
+  }
+  :is(.rp-command-CXOB,.rp-command-CXM,.rp-command-CXPC,.rp-command-CXP,.rp-command-FIN) {
+    --rg-unit: polygon(0 96%,0 58%,23% 58%,23% 96%,38% 96%,38% 33%,61% 33%,61% 96%,76% 96%,76% 4%,100% 4%,100% 96%);
+  }
+  :is(.rp-command-FLT,.rp-command-SHP) { --rg-unit: polygon(50% 0,100% 100%,50% 74%,0 100%); }
+  :is(.rp-command-INV,.rp-command-MAT) { --rg-unit: polygon(0 24%,50% 0,100% 24%,50% 47%,0 24%,0 34%,45% 56%,45% 100%,0 78%,0 34%,100% 34%,100% 78%,55% 100%,55% 56%,100% 34%,0 34%); }
+  [class*="TileFrame__frame___"][class*="rp-command-"] [class*="TileFrame__title___"]::before {
+    content: '';
+    display: inline-block;
+    width: 1em;
+    height: 1em;
+    margin-right: .45em;
+    vertical-align: -.1em;
+    background: var(--rg-accent);
+    clip-path: var(--rg-unit,polygon(0 90%,46% 8%,59% 31%,27% 90%,39% 90%,65% 42%,93% 90%,72% 90%,65% 77%,58% 90%));
+  }
+  [class*="TileFrame__cmd___"] {
+    color: var(--rg-accent) !important;
+    font-weight: 700 !important;
+    text-shadow: none;
+  }
+  [class*="TileFrame__cmd___"]::before { content: ' · '; color: #8d999e; }
+  [class*="Window__header___"] {
+    background: var(--rg-accent) !important;
+    --rg-title: #171a1d;
+    --rg-head: var(--rg-accent);
+  }
+  [class*="Window__button___"]:hover { background: #171a1d !important; color: white !important; }
+  [class*="ContextControls__container___"] { background: #353a3e !important; }
+  [class*="ContextControls__item___"] { color: #e7ebec !important; background: #353a3e !important; }
+  [class*="ContextControls__item___"]:hover, [class*="ContextControls__activeContext___"] {
+    background: var(--rg-accent) !important; color: var(--rg-ink) !important;
+  }
+
+  [class*="TileFrame__body___"], [class*="MainState__sidebar___"] {
+    color-scheme: light;
+    --rg-panel: var(--rg-paper);
+    --rg-text: #171a1d;
+    --rg-muted: #51595d;
+    --rg-link: #115e7a;
+    --rg-field: white;
+    --rg-edge: #bbc2c5;
+    --rg-raised: #dce1e2;
+    --rg-soft: color-mix(in srgb, var(--rg-accent) 32%, white);
+    --rg-secondary: #237b97;
+    color: var(--rg-text) !important;
+    text-shadow: none !important;
+    scrollbar-color: #69757b #dce1e2;
+  }
+  /* Scales and text inside these widgets are drawn over dark colours by APEX. */
+  [class*="UniverseMap__container___"], [class*="SurfaceMap__container___"], [class*="SystemMap__container___"],
+  [class*="PlanetInfoMapContainer__"], [class*="ChartContainer__chart___"], [class*="StockChart__container___"],
+  [class*="Tooltip__container___"], [class*="Modal__modalContent___"], [class*="rp-MarketMenu__contextMenu___"] {
+    --rg-text: #eef2f4;
+    --rg-muted: #bdc9ce;
+    --rg-link: #8cdcff;
+    --rg-field: #191d20;
+    --rg-edge: #465158;
+    --rg-raised: #2b3338;
+    --rg-soft: #36434a;
+    color: var(--rg-text) !important;
+    color-scheme: dark;
+  }
+  [class*="ChartContainer__chart___"], [class*="StockChart__container___"] { background: #202529 !important; }
+  [class*="StockChart__container___"] {
+    & .tick text { fill: #c3ced1; }
+    & .react-stockcharts-tooltip text { fill: #eef2f4; }
+    & .react-stockcharts-tooltip-label { fill: var(--rg-accent); }
+  }
+  [class*="Tooltip__container___"][data-tooltip] {
+    background: transparent !important;
+    box-shadow: none !important;
+    color: inherit !important;
+  }
+  [class*="RadioItem__value___"] [class*="DataIconsControl__button___"] { color: inherit !important; }
+  /* COMG and COMU share Channel. Set ink on the row, not every descendant:
+     inline quotes, links and changes in price carry their own colours. */
+  [class*="Channel__container___"] {
+    & [class*="Channel__messageAndUserList___"] {
+      background-color: color-mix(in srgb, var(--rg-paper) 55%, transparent);
+    }
+    & [class*="Message__message___"], & [class*="Message__messageMobile___"] { color: var(--rg-text) !important; }
+    & [class*="Message__date___"], & [class*="Message__time___"], & [class*="Message__system___"],
+    & [class*="Message__unconfirmed___"], & [class*="MessageList__typingUser___"],
+    & [class*="UserList__userInactive___"] { color: var(--rg-muted) !important; }
+    & [class*="Message__name___"] { color: var(--rg-muted) !important; border-color: var(--rg-edge); }
+    & [class*="Sender__name___"] { color: color-mix(in srgb, var(--rg-text) 55%, var(--rg-link)) !important; }
+    & [class*="Sender__team___"] { color: #825000 !important; }
+    & [class*="Sender__moderator___"] { color: #973b0b !important; }
+    & [class*="Sender__pioneer___"] { color: #385566 !important; }
+    & [class*="Sender__supporter___"] { color: #116553 !important; }
+    & [class*="Message__unread___"] { color: var(--rg-link) !important; border-color: currentColor; }
+    & [class*="UserList__container___"] { background-color: var(--rg-panel); }
+    & [class*="MessageList__loadMore___"], & [class*="links__textLink___"], & a[href] { color: var(--rg-link) !important; }
+  }
+  [class*="SectionHeader__container___"], [class*="CollapsibleSection__header___"], [class*="ui__header2___"],
+  [class*="SiteProductionLines__headerName___"], [class*="Sidebar__sectionHead___"] {
+    background: linear-gradient(90deg,var(--rg-accent) 4px, #30363a 4px) !important;
+    color: white !important;
+    --rg-link: #9de0ff;
+    --rg-text: #f6f7f7;
+  }
+  [class*="TileFrame__body___"] {
+    /* APEX and Refined PrUn both use figures for summary cards. */
+    & [class*="figures__figure___"] {
+      background: color-mix(in srgb, var(--rg-raised) 55%, var(--rg-field)) !important;
+      color: var(--rg-text) !important;
+      box-shadow: inset 0 -2px var(--rg-edge);
+      font-weight: 600;
+    }
+    & [class*="figures__label___"], & [class*="ComExPricePanel__subheader___"] {
+      color: var(--rg-muted) !important;
+      font-weight: 400;
+    }
+    & [class*="ComExPricePanel__price___"] {
+      color: var(--rg-text) !important;
+      background: var(--rg-raised);
+      box-shadow: inset 3px 0 var(--rg-accent);
+      border-color: var(--rg-edge);
+    }
+    & [class*="ComExPricePanel__current___"] { font-weight: 600; }
+    & [class*="LocalMarket__filter___"] { background: var(--rg-raised) !important; color: var(--rg-text); }
+    & [class*="LocalMarket__item___"] {
+      color: var(--rg-text) !important;
+      border-color: var(--rg-edge);
+      &:hover { background: var(--rg-soft) !important; }
+    }
+    & [class*="OrderTypeLabel__BUYING___"] { color: #115b40 !important; }
+    & [class*="OrderTypeLabel__SELLING___"] { color: #94291e !important; }
+    & :is(thead th, tfoot th) { background: var(--rg-raised); color: var(--rg-text); }
+    & :is(tbody, tfoot) td:nth-child(odd) { background-color: #657a8610; }
+    & tbody tr:nth-child(even):not([class]):not([style]) { background-color: #5269770d; }
+    & tbody tr:hover { background-color: #4294be24; }
+    & tbody tr:hover td:not([style]) { background-color: #4285a413; }
+    & [class*="CollapsibleTableGroup__groupHeader___"] td { color: #123849 !important; }
+    & [class*="ProductionLine__efficiencies___"] td { background: var(--rg-raised); }
+    /* A progress bar can end halfway through a line of text. Use dark ink
+       on both sides and keep the game's inline width as the only measure. */
+    & [class*="SiteProductionLines__headerName___"] { padding-inline-start: 10px; }
+    & [class*="OrderSlot__progress___"] {
+      background-color: color-mix(in srgb, #48a482 38%, var(--rg-paper)) !important;
+      box-shadow: inset 0 -2px #28745a;
+    }
+    & [class*="OrderSlot__info___"], & [class*="InputsOutputsView__material___"] { color: var(--rg-text) !important; }
+    & [class*="SiteProductionLines__slotDivider___"], & [class*="ProductionLine__efficiencyValue___"],
+    & [class*="InputsOutputsView__amount___"], & [class*="ProductionLine__form___"] .rc-slider-mark-text { color: var(--rg-muted) !important; }
+    & [class*="ProductionLine__form___"] .rc-slider-mark-text-active { color: var(--rg-link) !important; font-weight: bold; }
+    & [class*="ProductionLine__form___"] [class*="FormComponent__containerCommand___"] {
+      background: var(--rg-raised) !important;
+      & > label { background: var(--rg-edge) !important; color: var(--rg-text) !important; }
+    }
+    & [class*="DropDownBox__item___"], & [class*="DropDownBox__list___"] {
+      background: var(--rg-field) !important;
+      color: var(--rg-text) !important;
+      border-color: var(--rg-muted) !important;
+    }
+    & [class*="DropDownBox__list___"] { box-shadow: 0 4px 12px #11182038; }
+    & [class*="DropDownBox__listItem___"] { border-color: var(--rg-edge) !important; }
+    & [class*="DropDownBox__listItem___"]:hover, & [class*="DropDownBox__item___"]:hover { background: var(--rg-soft) !important; }
+    & [class*="ProductionLine__duration___"], & [class*="InputsOutputsView__materials___"] {
+      background: var(--rg-raised) !important;
+      color: var(--rg-text) !important;
+      border-color: var(--rg-edge) !important;
+    }
+    & [class*="InputsOutputsView__amountAvailable___"] { color: #15583f !important; }
+    & [class*="InputsOutputsView__amountMissing___"] { color: #98291d !important; }
+    & [class*="Link__link___"]:hover, & [class*="rp-link__link___"] { color: var(--rg-link) !important; }
+    & [class*="colors__text-bright___"], & [class*="colors__text-regular___"] { color: var(--rg-text) !important; }
+    & [class*="colors__text-muted___"], & [class*="EnvironmentTable__value___"], & [class*="BuildingInformation__capacityValue___"] { color: var(--rg-muted) !important; }
+    & [class*="colors__text-success___"], & [class*="ColoredValue__positive___"], & [class*="ComExOrderBookPanel__requestPrice___"], & [class*="rp-SupplyDemandValues__demand___"] { color: #126547 !important; }
+    & [class*="colors__text-danger___"], & [class*="ColoredValue__negative___"], & [class*="ComExOrderBookPanel__offerPrice___"], & [class*="rp-SupplyDemandValues__supply___"] { color: #ad3024 !important; }
+    & [class*="colors__text-warning___"] { color: #8b470a !important; }
+    & [class*="TaskListItem__content___"], & [class*="MaterialInformation__description___"], & [class*="BuildingInformation__description___"],
+    & [class*="MaterialInformation__duration___"], & [class*="BuildingInformation__duration___"], & [class*="EnvironmentTable__gridContainer___"], & [class*="ResourceTable__gridContainer___"] {
+      background-color: #e5e9ea !important;
+    }
+    & [class*="InventorySortControls__"], & [class*="Tabs__tab___"] { color: var(--rg-muted) !important; }
+    & [class*="Tabs__tabActive___"], & [class*="RadioItem__container___"]:has([class*="RadioItem__active___"]) [class*="RadioItem__value___"] {
+      background: var(--rg-accent) !important;
+      color: #16191c !important;
+    }
+    & :is([class*="UniverseMap__container___"], [class*="SystemMap__container___"]) [class*="RadioItem__container___"]:has([class*="RadioItem__active___"]) [class*="RadioItem__value___"] {
+      background: transparent !important;
+      color: var(--rg-accent) !important;
+    }
+    & [class*="rp-BURN__separator___"] { background: #879398 !important; }
+    & [class*="GridItemView__container___"] { border-color: #b7c0c3; }
+    & [class*="MaterialIcon__indicator___"][class*="MaterialIcon__neutral___"] { color: white !important; background: #191d20 !important; }
+    & [class*="MaterialIcon__container___"]:hover { outline: 1px solid #115e7a; }
+    & progress[class*="ProgressBar__progress___"] { --rg-field: #434b4e; --rg-secondary: #7edcfc; border-color: #333a3e !important; }
+  }
+  [class*="FormComponent__containerPassive___"], [class*="FormComponent__containerActive___"] {
+    background: #eef0f1 !important;
+    & > label, & > [class*="FormComponent__label___"] {
+      background: #dce1e2 !important;
+      color: #24292c !important;
+      box-shadow: inset 2px 0 #848e94;
+    }
+    &:focus-within > label { color: #15181b !important; background: var(--rg-soft) !important; }
+  }
+  [class*="StaticInput__static___"] { background: #eef0f1 !important; }
+  [class*="StaticInput__static___"][class*="Link__link___"] { color: var(--rg-link) !important; }
+  [class*="App__container___"] [class*="TileFrame__body___"] :is(input:not([type]),input:is([type="text"],[type="number"],[type="search"]),textarea,select),
+  [class*="TileFrame__body___"] [class*="DynamicInput__dynamic___"] {
+    color: var(--rg-text) !important;
+    border-color: #7e8b90 !important;
+    caret-color: var(--rg-link);
+    &:focus { outline-color: #2585a6 !important; }
+  }
+  [class*="__suggestionsContainer___"] { background: var(--rg-field) !important; }
+  [class*="__suggestionHighlighted___"], [class*="__suggestion___"]:hover { color: var(--rg-text) !important; }
+  [class*="Button__btn___"] {
+    &[class*="Button__primary___"] { clip-path: polygon(0 0,100% 0,100% calc(100% - 4px),calc(100% - 4px) 100%,0 100%); }
+    &[class*="Button__dark___"], &[class*="Button__neutral___"] { background: #30363a !important; color: white !important; }
+    &[class*="Button__success___"] { background: #20694f !important; color: white !important; }
+    &:is(:disabled,[class*="Button__disabled"],[aria-disabled="true"]) { background: #d3d9db !important; color: #565f64 !important; }
+    &:enabled:hover { filter: brightness(.92); }
+    &:focus-visible { outline-color: #126889 !important; }
+  }
+}

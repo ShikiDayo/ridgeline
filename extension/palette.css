@@ -1,0 +1,14 @@
+[data-ridge] {
+  --rg-accent: #ffce42;
+  --rg-link: #81d8fa;
+}
+[data-ridge="ice"] {
+  --rg-accent: #76ddff;
+  --rg-link: #9cceff;
+}
+[data-ridge="coral"] {
+  --rg-accent: #ff856f;
+  --rg-link: #98d7fc;
+}
+[data-ridge-tactical][data-ridge="amber"] { --rg-accent: #ffda36; }
+[data-ridge-industrial][data-ridge="amber"] { --rg-accent: #e8c94b; }

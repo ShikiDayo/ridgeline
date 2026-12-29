@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 344 136" fill="none">
+  <defs>
+    <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M0 24V0h24" stroke="white" stroke-opacity=".12"/>
+    </pattern>
+  </defs>
+  <path fill="url(#grid)" d="M0 0h344v136H0z"/>
+  <path d="M187 43h73m-23-3h46m29-14h32m-40 3h20M170 50l12-1 35 1" stroke="#e1eff5" opacity=".55"/>
+  <path d="M134 117l52-19 18-13 9 2 22-21 6 4 14-7 12 14 29-8 9-9 10 2 29-17v91H134" fill="#647986"/>
+  <path d="M213 87l22-21 6 4 14-7 12 14-14-10-13 8-5-4-10 12 3-7zm83-18 9-9 10 2 29-17-13 12-15 9-8-2z" fill="#c4d2d7"/>
+  <path d="M107 129l70-23 27-12 9 2 28-17 26 6 20-7 23 5 34-18v71H107" fill="#344854"/>
+  <path d="M0 114l35-5 25 6 34-4 23 8 46-9 16-6 28-1 21-7 25-2 17-11 24-5 14 1 36-9v66H0" fill="#24313b"/>
+  <g stroke="#111a21" stroke-linejoin="bevel">
+    <path d="M279 87l7-59 8 59m-14-7 11-11-8-9 6-7-4-6 3-4m4 37-10-11 8-9-6-7 4-6-3-4M286 36V12m-5 37V24m10 30V36"/>
+    <path stroke-width="2" d="M278 40h16m-17 16h19m-22 14h25m-13-35V22"/>
+    <path stroke-width=".7" d="M286 33l-30 65m30-65 33 60M223 83q34 9 62-27 21 18 59 1M223 85q34 10 62-25 21 19 59 0M223 78v23m-4-17h8"/>
+  </g>
+  <path fill="#15191e" d="M0 122l32-2 38 6 19-2 26 4 56-10 11-7 20 1 35-12 16-1 7-8 13-1V78h6v-4h14v8h6v-6h10v7l35-5v58H0z"/>
+  <path stroke="#d7e4ea" opacity=".65" d="M314 17h12m-6-6v12M197 21h7m-3.5-3.5v7m40 84h6m-3-3v6"/>
+  <path stroke="#f7f8dd" d="M282 78h5m2 0h2m10 2h3"/>
+</svg>

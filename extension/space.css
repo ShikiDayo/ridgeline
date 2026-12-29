@@ -1,0 +1,79 @@
+/* Keep the middle quieter for labels and orbits. The same gradients also
+   power the small sky swatches in the popup. */
+[data-ridge-space="night"] {
+  --rg-sky:
+    radial-gradient(ellipse at 86% 12%, #26496188, transparent 46%),
+    radial-gradient(ellipse at 14% 94%, #20374f9e, transparent 43%),
+    linear-gradient(148deg, #0d141e, #070e15 57%, #111722);
+}
+[data-ridge-space="aurora"] {
+  --rg-sky:
+    radial-gradient(ellipse 104% 84% at 89% -38%, transparent 52%, #48eabe21 62%, #70e4d333 65%, transparent 74%),
+    radial-gradient(ellipse 112% 94% at 102% -55%, transparent 61%, #65ffe82e 71%, transparent 85%),
+    radial-gradient(ellipse at 88% 0%, #277f83, transparent 53%),
+    radial-gradient(ellipse at 8% 95%, #484674, transparent 52%),
+    linear-gradient(147deg, #132737, #102138 58%, #1e3c54);
+}
+[data-ridge-space="dawn"] {
+  --rg-sky:
+    radial-gradient(ellipse 73% 80% at -6% 106%, #ffe1a0 0%, #eea777 14%, #b6686188 41%, transparent 76%),
+    radial-gradient(ellipse at 97% -8%, #8ab1bd, transparent 48%),
+    linear-gradient(26deg, #a27276, #454664 33%, #25344d 58%, #43678a);
+}
+
+/* Flat graphite and a cool drafting gradient, without decorative stars. */
+[data-ridge-space="graphite"] { --rg-sky: #1b2024; }
+[data-ridge-space="slate"] { --rg-sky: linear-gradient(165deg, #344d5c, #1d2c37); }
+
+/* Labels are HTML siblings of the WebGL layer. Keep semantic inline colours
+   and let the game position each label. Avoid wide plates on short names. */
+:root[data-ridge][data-ridge-labels] [class*="SystemMap__container___"] [class*="Satellites__name___"] {
+  min-width: 0;
+  padding-inline: .5em .35em;
+  font-size: 12px;
+  line-height: 1.25;
+  color: #ebf4f7;
+  background-color: #0e161de6;
+  box-shadow: 0 0 0 1px #98b3bf66, inset 2px 0 var(--rg-accent);
+  text-shadow: 0 1px 2px #000;
+}
+
+/* APEX clears WebGL to opaque #222. Key out just that RGB triplet in sRGB.
+   For each channel, clamp(32*x - 4) puts only 34/255 into bin 2 of 8.
+   Sum the three non-match flags into alpha and mask the unmodified frame.
+   This keeps background stars behind planets, not painted over them. */
+:root[data-ridge][data-ridge-space] {
+  :is([class*="UniverseMap__container___"], [class*="SystemMap__container___"], [class*="SurfaceMap__container___"]) > div > div:has(> canvas:only-child) {
+    background: var(--rg-stars, none), var(--rg-shade, none), var(--rg-sky);
+    & > canvas {
+      --rg-void: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='void' color-interpolation-filters='sRGB' x='0' y='0' width='1' height='1'%3E%3CfeColorMatrix values='32 0 0 0 -4 0 32 0 0 -4 0 0 32 0 -4 0 0 0 1 0'/%3E%3CfeComponentTransfer%3E%3CfeFuncR type='discrete' tableValues='1 1 0 1 1 1 1 1'/%3E%3CfeFuncG type='discrete' tableValues='1 1 0 1 1 1 1 1'/%3E%3CfeFuncB type='discrete' tableValues='1 1 0 1 1 1 1 1'/%3E%3C/feComponentTransfer%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 1 1 0 0' result='mask'/%3E%3CfeComposite in='SourceGraphic' in2='mask' operator='in'/%3E%3C/filter%3E%3C/svg%3E#void");
+      filter: var(--rg-void);
+    }
+  }
+  /* Do not add any point sources to MU: every star there is a destination.
+     Lower the peak brightness of luminous skies on navigation maps. */
+  [class*="SurfaceMap__container___"] { --rg-shade: none; text-shadow: 0 1px 3px #0e1726; }
+  &[data-ridge-space="dawn"] { --rg-shade: linear-gradient(#101a3240, #101a3269); }
+  &[data-ridge-space="aurora"] { --rg-shade: linear-gradient(#0b193429, #0b19341a); }
+  [class*="SurfaceMap__container___"], [class*="SystemMap__container___"] {
+    --rg-stars:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='286' height='193'%3E%3Cg fill='none' stroke='%23d2ecff' stroke-linecap='round'%3E%3Cpath opacity='.34' d='M9 34h.1M29 170h.1M48 107h.1M65 15h.1M71 68h.1M89 138h.1M95 143h.1M104 74h.1M111 45h.1M115 183h.1M137 112h.1M150 76h.1M174 139h.1M198 115h.1M217 23h.1M225 5h.1M242 154h.1M257 74h.1M272 121h.1M284 182h.1'/%3E%3Cpath opacity='.62' stroke-width='1.3' d='M19 93h.1M56 59h.1M86 181h.1M106 20h.1M149 151h.1M187 32h.1M237 98h.1M275 41h.1'/%3E%3C/g%3E%3C/svg%3E") repeat,
+      radial-gradient(circle at 42px 45px, #fffffcb3 .5px, #ace4ff43 1px, transparent 2px) 0 0 / 317px 233px,
+       radial-gradient(circle at 81px 126px, #c0e0fc80 .5px, transparent 1px) 0 0 / 153px 131px;
+  }
+  &:is([data-ridge-space="graphite"], [data-ridge-space="slate"]) :is([class*="SurfaceMap__container___"], [class*="SystemMap__container___"]) {
+    --rg-stars: none;
+  }
+}
+
+/* MS draws ship triangles in the frame itself. This is a colour key, NOT
+   object recognition. Reject chroma via positive cyclic RGB differences
+   and values >=178 (central square). Ramp in cyan above 116, beyond the
+   dim greys of the orbit lines. Stack after the optional background key. */
+:root[data-ridge][data-ridge-traces] [class*="SystemMap__container___"] > div > div:has(> canvas:only-child) > canvas {
+  filter: var(--rg-void,) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='traces' color-interpolation-filters='sRGB' x='0' y='0' width='1' height='1'%3E\
+%3CfeColorMatrix values='255 -255 0 0 0 0 255 -255 0 0 -255 0 255 0 0 -255 0 0 0 178'/%3E\
+%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -1 -1 -1 1 0' result='neutral'/%3E\
+%3CfeColorMatrix in='SourceGraphic' values='0.55 0 0 0 0 0 1.32 0 0 0 0 0 1.55 0 0 7.5 0 0 0 -3.4'/%3E\
+%3CfeComposite in2='neutral' operator='in'/%3E%3CfeComposite in2='SourceGraphic' operator='over'/%3E%3C/filter%3E%3C/svg%3E#traces");
+}
