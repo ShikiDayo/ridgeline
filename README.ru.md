@@ -6,7 +6,11 @@
 
 Переключайтесь между тремя темами APEX, не меняя расположение буферов. Для торговли можно выбрать тёмные панели, для производства — светлые, а свои сочетания сохранить в четырёх локальных профилях.
 
-**[Скачать последнюю версию](https://github.com/ShikiDayo/ridgeline/releases/latest)** · Firefox 140+ · Chrome / Edge / Chromium 120+
+[![Установить RIDGELINE из Интернет-магазина Chrome](docs/images/chrome-web-store.png)][chrome-store]
+
+[chrome-store]: https://chromewebstore.google.com/detail/ifcgmfgemggnecplcndnmngkmcpbnbjg
+
+**[Скачать ZIP для ручной установки](https://github.com/ShikiDayo/ridgeline/releases/latest)** · Firefox 140+ · Chrome / Edge / Chromium 120+
 
 ![Одна и та же карточка цены в стилях Ridgeline, Тактика и Industrial](docs/images/panels.png)
 
@@ -14,9 +18,13 @@
 
 ## Установка
 
-В разделе **Assets** выберите ZIP для своего браузера. Архив **Source code**, который GitHub создаёт автоматически, для установки не подходит.
+**Chrome:** [установите RIDGELINE из Интернет-магазина Chrome][chrome-store] и обновите вкладку APEX. Режим разработчика не нужен.
+
+Для ручной установки выберите ZIP для своего браузера в разделе **Assets** последнего релиза. Архив **Source code** для установки не подходит.
 
 ### Firefox
+
+**Заявка в Firefox Add-ons ожидает проверки Mozilla.** Пока расширение можно установить временно:
 
 1. Скачайте `RIDGELINE-Firefox.zip`. Распаковывать его не нужно.
 2. Откройте `about:debugging#/runtime/this-firefox`, нажмите **Загрузить временное дополнение…** и выберите ZIP.
@@ -24,7 +32,7 @@
 
 **Сборка не подписана.** При перезапуске Firefox удаляет временные дополнения. Чтобы снова включить тему, повторите шаги 2–3.
 
-### Chrome, Edge и Chromium
+### Chrome, Edge и Chromium (ручная установка)
 
 1. Распакуйте `RIDGELINE-Chromium.zip` в постоянную папку.
 2. Откройте `chrome://extensions` или `edge://extensions` и включите **Режим разработчика**.

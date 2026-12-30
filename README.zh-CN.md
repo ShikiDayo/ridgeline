@@ -6,7 +6,11 @@
 
 你可以在三种 APEX 主题之间切换，无需重新排列窗口。交易时使用深色面板，管理生产时切换到浅色界面，还可以在本地保存最多四套自定义方案。
 
-**[下载最新版本](https://github.com/ShikiDayo/ridgeline/releases/latest)** · Firefox 140+ · Chrome / Edge / Chromium 120+
+[![从 Chrome 应用商店安装 RIDGELINE](docs/images/chrome-web-store.png)][chrome-store]
+
+[chrome-store]: https://chromewebstore.google.com/detail/ifcgmfgemggnecplcndnmngkmcpbnbjg
+
+**[下载用于手动安装的 ZIP 文件](https://github.com/ShikiDayo/ridgeline/releases/latest)** · Firefox 140+ · Chrome / Edge / Chromium 120+
 
 ![同一张价格卡片分别采用 Ridgeline、战术和工业风格](docs/images/panels.png)
 
@@ -14,9 +18,13 @@
 
 ## 安装
 
-在 **Assets** 下选择与你的浏览器对应的 ZIP 文件。请勿下载 GitHub 自动生成的 **Source code** 源码压缩包来安装扩展。
+**Chrome：**[从 Chrome 应用商店安装 RIDGELINE][chrome-store]，然后刷新 APEX 标签页。无需开启开发者模式。
+
+如需手动安装，请在最新版本的 **Assets** 中选择与你的浏览器对应的 ZIP 文件，不要下载 **Source code** 源码压缩包。
 
 ### Firefox
+
+**RIDGELINE 已提交至 Firefox 附加组件商店，正在等待 Mozilla 审核。** 在此期间，你可以临时安装扩展：
 
 1. 下载 `RIDGELINE-Firefox.zip`，无需解压。
 2. 打开 `about:debugging#/runtime/this-firefox`，点击 **临时载入附加组件…**，选择下载的 ZIP 文件。
@@ -24,7 +32,7 @@
 
 **此版本未经签名。** 重启 Firefox 后，临时附加组件会被移除。如需继续使用，请重复步骤 2–3。
 
-### Chrome、Edge 和 Chromium
+### Chrome、Edge 和 Chromium（手动安装）
 
 1. 将 `RIDGELINE-Chromium.zip` 解压到一个可以长期保留的文件夹中。
 2. 打开 `chrome://extensions` 或 `edge://extensions`，开启 **开发者模式**。

@@ -6,7 +6,11 @@
 
 Switch between three APEX themes without rearranging your buffers. Use dark panels for trading, a light workspace for production, or save your own combinations in four local profiles.
 
-**[Download the latest release](https://github.com/ShikiDayo/ridgeline/releases/latest)** · Firefox 140+ · Chrome / Edge / Chromium 120+
+[![Install RIDGELINE from the Chrome Web Store](docs/images/chrome-web-store.png)][chrome-store]
+
+[chrome-store]: https://chromewebstore.google.com/detail/ifcgmfgemggnecplcndnmngkmcpbnbjg
+
+**[Download ZIPs for manual installation](https://github.com/ShikiDayo/ridgeline/releases/latest)** · Firefox 140+ · Chrome / Edge / Chromium 120+
 
 ![The same sample price panel in Ridgeline, Tactical and Industrial](docs/images/panels.png)
 
@@ -14,9 +18,13 @@ Switch between three APEX themes without rearranging your buffers. Use dark pane
 
 ## Installation
 
-Under **Assets**, choose the ZIP for your browser, not GitHub’s **Source code** archive.
+**Chrome:** [Install RIDGELINE from the Chrome Web Store][chrome-store], then reload your APEX tab. No developer mode is needed.
+
+For manual installation, choose the ZIP for your browser under **Assets** in the latest release, not GitHub’s **Source code** archive.
 
 ### Firefox
+
+**The Firefox Add-ons submission is awaiting review by Mozilla.** In the meantime, you can install RIDGELINE temporarily:
 
 1. Download `RIDGELINE-Firefox.zip` and leave it zipped.
 2. Open `about:debugging#/runtime/this-firefox`, choose **Load Temporary Add-on…** and select the ZIP.
@@ -24,7 +32,7 @@ Under **Assets**, choose the ZIP for your browser, not GitHub’s **Source code*
 
 **This build is unsigned.** Firefox removes temporary add-ons when it restarts. To use it again, repeat steps 2–3.
 
-### Chrome, Edge and Chromium
+### Chrome, Edge and Chromium (manual installation)
 
 1. Extract `RIDGELINE-Chromium.zip` into a folder you can keep.
 2. Open `chrome://extensions` or `edge://extensions` and enable **Developer mode**.
