@@ -6,9 +6,10 @@
 
 Переключайтесь между тремя темами APEX, не меняя расположение буферов. Для торговли можно выбрать тёмные панели, для производства — светлые, а свои сочетания сохранить в четырёх локальных профилях.
 
-[![Установить RIDGELINE из Интернет-магазина Chrome](docs/images/chrome-web-store.png)][chrome-store]
+[![Установить RIDGELINE из Интернет-магазина Chrome](docs/images/chrome-web-store.png)][chrome-store] [![Установить RIDGELINE из Firefox Add-ons](docs/images/firefox-addons.png)][firefox-addons]
 
 [chrome-store]: https://chromewebstore.google.com/detail/ifcgmfgemggnecplcndnmngkmcpbnbjg
+[firefox-addons]: https://addons.mozilla.org/ru/firefox/addon/ridgeline-apex-theme/
 
 **[Скачать ZIP для ручной установки](https://github.com/ShikiDayo/ridgeline/releases/latest)** · Firefox 140+ · Chrome / Edge / Chromium 120+
 
@@ -20,17 +21,17 @@
 
 **Chrome:** [установите RIDGELINE из Интернет-магазина Chrome][chrome-store] и обновите вкладку APEX. Режим разработчика не нужен.
 
+**Firefox:** [установите RIDGELINE из Firefox Add-ons][firefox-addons]. Если браузер запросит доступ к сайту APEX, разрешите его. Обновите вкладку с игрой.
+
 Для ручной установки выберите ZIP для своего браузера в разделе **Assets** последнего релиза. Архив **Source code** для установки не подходит.
 
-### Firefox
-
-**Заявка в Firefox Add-ons ожидает проверки Mozilla.** Пока расширение можно установить временно:
+### Firefox (временная установка из ZIP)
 
 1. Скачайте `RIDGELINE-Firefox.zip`. Распаковывать его не нужно.
 2. Откройте `about:debugging#/runtime/this-firefox`, нажмите **Загрузить временное дополнение…** и выберите ZIP.
 3. Если Firefox запросит доступ к сайту APEX, разрешите его. Обновите вкладку с игрой.
 
-**Сборка не подписана.** При перезапуске Firefox удаляет временные дополнения. Чтобы снова включить тему, повторите шаги 2–3.
+**ZIP-архив с GitHub не подписан.** При перезапуске Firefox удаляет временные дополнения. Чтобы снова установить тему из ZIP, повторите шаги 2–3.
 
 ### Chrome, Edge и Chromium (ручная установка)
 

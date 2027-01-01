@@ -6,9 +6,10 @@
 
 你可以在三种 APEX 主题之间切换，无需重新排列窗口。交易时使用深色面板，管理生产时切换到浅色界面，还可以在本地保存最多四套自定义方案。
 
-[![从 Chrome 应用商店安装 RIDGELINE](docs/images/chrome-web-store.png)][chrome-store]
+[![从 Chrome 应用商店安装 RIDGELINE](docs/images/chrome-web-store.png)][chrome-store] [![从 Firefox 附加组件商店安装 RIDGELINE](docs/images/firefox-addons.png)][firefox-addons]
 
 [chrome-store]: https://chromewebstore.google.com/detail/ifcgmfgemggnecplcndnmngkmcpbnbjg
+[firefox-addons]: https://addons.mozilla.org/zh-CN/firefox/addon/ridgeline-apex-theme/
 
 **[下载用于手动安装的 ZIP 文件](https://github.com/ShikiDayo/ridgeline/releases/latest)** · Firefox 140+ · Chrome / Edge / Chromium 120+
 
@@ -20,17 +21,17 @@
 
 **Chrome：**[从 Chrome 应用商店安装 RIDGELINE][chrome-store]，然后刷新 APEX 标签页。无需开启开发者模式。
 
+**Firefox：**[从 Firefox 附加组件商店安装 RIDGELINE][firefox-addons]。如果浏览器提示需要访问 APEX 网站，请允许访问，然后刷新游戏标签页。
+
 如需手动安装，请在最新版本的 **Assets** 中选择与你的浏览器对应的 ZIP 文件，不要下载 **Source code** 源码压缩包。
 
-### Firefox
-
-**RIDGELINE 已提交至 Firefox 附加组件商店，正在等待 Mozilla 审核。** 在此期间，你可以临时安装扩展：
+### Firefox（从 ZIP 文件临时安装）
 
 1. 下载 `RIDGELINE-Firefox.zip`，无需解压。
 2. 打开 `about:debugging#/runtime/this-firefox`，点击 **临时载入附加组件…**，选择下载的 ZIP 文件。
 3. 如果 Firefox 提示需要访问 APEX 网站，请允许访问。刷新游戏标签页。
 
-**此版本未经签名。** 重启 Firefox 后，临时附加组件会被移除。如需继续使用，请重复步骤 2–3。
+**从 GitHub 下载的 ZIP 文件未经签名。** 重启 Firefox 后，临时附加组件会被移除。如需再次从 ZIP 文件安装，请重复步骤 2–3。
 
 ### Chrome、Edge 和 Chromium（手动安装）
 

@@ -6,9 +6,10 @@
 
 Switch between three APEX themes without rearranging your buffers. Use dark panels for trading, a light workspace for production, or save your own combinations in four local profiles.
 
-[![Install RIDGELINE from the Chrome Web Store](docs/images/chrome-web-store.png)][chrome-store]
+[![Install RIDGELINE from the Chrome Web Store](docs/images/chrome-web-store.png)][chrome-store] [![Install RIDGELINE from Firefox Add-ons](docs/images/firefox-addons.png)][firefox-addons]
 
 [chrome-store]: https://chromewebstore.google.com/detail/ifcgmfgemggnecplcndnmngkmcpbnbjg
+[firefox-addons]: https://addons.mozilla.org/en-US/firefox/addon/ridgeline-apex-theme/
 
 **[Download ZIPs for manual installation](https://github.com/ShikiDayo/ridgeline/releases/latest)** · Firefox 140+ · Chrome / Edge / Chromium 120+
 
@@ -20,17 +21,17 @@ Switch between three APEX themes without rearranging your buffers. Use dark pane
 
 **Chrome:** [Install RIDGELINE from the Chrome Web Store][chrome-store], then reload your APEX tab. No developer mode is needed.
 
+**Firefox:** [Install RIDGELINE from Firefox Add-ons][firefox-addons]. Allow access to APEX if prompted, then reload your game tab.
+
 For manual installation, choose the ZIP for your browser under **Assets** in the latest release, not GitHub’s **Source code** archive.
 
-### Firefox
-
-**The Firefox Add-ons submission is awaiting review by Mozilla.** In the meantime, you can install RIDGELINE temporarily:
+### Firefox (temporary installation from ZIP)
 
 1. Download `RIDGELINE-Firefox.zip` and leave it zipped.
 2. Open `about:debugging#/runtime/this-firefox`, choose **Load Temporary Add-on…** and select the ZIP.
 3. If prompted, allow access to the APEX site. Reload your game tab.
 
-**This build is unsigned.** Firefox removes temporary add-ons when it restarts. To use it again, repeat steps 2–3.
+**The ZIP from GitHub is unsigned.** Firefox removes temporary add-ons when it restarts. To use the ZIP again, repeat steps 2–3.
 
 ### Chrome, Edge and Chromium (manual installation)
 
